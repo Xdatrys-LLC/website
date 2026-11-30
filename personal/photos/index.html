@@ -43,11 +43,9 @@ async function maps() {
     || `<p class="s">No finished custom maps yet.</p>`;
 }
 
-function libPhoto(s) {                                   // the same sight's current photo on the library map, if it differs
+function libPhoto(s) {                                   // the same sight's current photo on the library map
   const l = LIBSPOTS.find((x) => norm(x.name) === norm(s.name));
-  if (!l || !l.photo || !l.photo.file) return null;
-  const key = (p) => p ? [p.artist, p.source_url || "", p.zoom || ""].join("|") : "";
-  return key(l.photo) === key(s.photo) ? null : l.photo;
+  return l && l.photo && l.photo.file ? l.photo : null;  // always offered: two of the owner's own photos carry the same credit
 }
 
 function card(s) {
