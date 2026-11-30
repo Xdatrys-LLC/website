@@ -145,19 +145,46 @@ fetch("/api/me", { cache: "no-store" }).then(r => r.json()).then(me => {
     if (!me.plan) return addPair();  // owner with a paid membership as well: show it below (2026-11-19)
   }
   const active = me.role === "member" || (me.role === "owner" && ["active", "trialing", "past_due"].includes(me.status));
-  const plan = me.plan === "explorer" ? "Explorer" : (me.plan || "Membership");
+  const plan = me.plan === "explorer" ? "Explorer" : me.plan === "pro" ? "Pro" : "Membership";
   const when = me.paidUntil ? day(me.paidUntil) : "";
   const isOwner = me.role === "owner";
   $("out").innerHTML = (isOwner ? $("out").innerHTML : "") + `<div class="card"><dl>
       <dt>Signed in as</dt><dd>${esc(me.email)}</dd>
       <dt>Plan</dt><dd>${esc(plan)}${me.interval ? (me.interval === "year" ? " (yearly)" : " (monthly)") : ""}</dd>
       <dt>Status</dt><dd>${esc(STATUS[me.status] || me.status || "No membership")}</dd>
-      ${when ? `<dt>${me.cancelAtEnd || !active ? "Access until" : "Next payment"}</dt><dd>${when}</dd>` : ""}</dl>
+      ${when && me.status !== "canceled" ? `<dt>${me.cancelAtEnd || !active ? "Access until" : "Next payment"}</dt><dd>${when}</dd>` : ""}</dl>
       ${me.cancelAtEnd && active ? `<p class="soft">Your membership is cancelled and ends on ${when}. You can restart it from Manage.</p>` : ""}
       <div class="row">${isOwner ? "" : active ? `<a class="btn go" href="/app/">Open the app</a>` : `<a class="btn go" href="/join/">Join again</a>`}
       ${me.canManage ? `<button class="btn alt" onclick="portal(this)">Manage or cancel</button>` : ""}${isOwner ? "" : signout}</div></div>
       <p class="soft">Manage opens Stripe's secure page: change monthly/yearly, update your card, see invoices, or cancel.</p>`;
+  if (q.get("upgraded")) $("out").insertAdjacentHTML("afterbegin", `<div class="card"><b>Thank you.</b> Your change is made. If the plan below has not changed yet, reload in a few seconds.</div>`);
+  if (me.role === "member" && me.plan === "explorer") $("out").insertAdjacentHTML("beforeend",
+    `<div class="card"><b>Pro: your own custom maps</b><p class="soft">A photo map of any place you plan to visit, made for you. $19.99 a month or $179.99 a year, and everything in Explorer.</p><a class="btn go" href="/join/?plan=pro">Upgrade to Pro</a></div>`);
+  custom(me);
   addPair();
 }).catch(() => { $("out").innerHTML = `<p>No connection. Please reload.</p>`; });
+// 2026-11-30 (C6, C7): credits, top-up, and the member's custom maps (kept after cancelling, decision Q6)
+async function custom(me) {
+  let d = null;
+  try { d = await (await fetch("/api/custom/mine", { cache: "no-store" })).json(); } catch (e) {}
+  if (!d || !d.ok) return;
+  const done = (d.maps || []).filter(m => m.status === "done"), pro = me.role === "owner" || (me.role === "member" && me.plan === "pro");
+  if (!pro && !done.length) return;
+  const c = d.credits;
+  const rows = done.map(m => { const u = m.result && m.result.url ? m.result.url : `/app/c/${m.id}/`;
+    return `<li style="margin:10px 0"><b>${esc(m.label)}</b><br><a href="${u}">Open</a> · <a href="${u}map.kmz" download>Download KMZ</a> · <a href="${u}map.gpx" download>Download GPX</a></li>`; }).join("");
+  const div = document.createElement("div"); div.className = "card";
+  div.innerHTML = `<b>Your custom maps</b>
+    ${pro && c && !c.owner ? `<p class="soft">${c.available} credits left (${c.monthlyLeft} of this month's 100${c.topupLeft ? `, ${c.topupLeft} extra` : ""}).</p>` : ""}
+    ${rows ? `<ul style="padding-left:18px">${rows}</ul><p class="soft" style="font-size:14px">KMZ opens in Google My Maps (import) and Google Earth; GPX in Organic Maps, OsmAnd and many others.</p>` : `<p class="soft">No finished maps yet.</p>`}
+    ${pro ? `<div class="row"><a class="btn go" href="/app/create/">Create a map</a>${me.role === "member" ? `<button class="btn alt" id="topup">Buy 50 more credits ($9.99)</button>` : ""}</div><div class="msg" id="tmsg"></div>` : ""}`;
+  $("out").appendChild(div);
+  if ($("topup")) $("topup").onclick = async () => {
+    $("topup").disabled = true; $("tmsg").textContent = "Opening the payment page…";
+    try { const j = await (await fetch("/api/stripe/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: "topup" }) })).json();
+      if (j.url) { location.href = j.url; return; } $("tmsg").textContent = j.error; } catch (e) { $("tmsg").textContent = "No connection. Please try again."; }
+    $("topup").disabled = false;
+  };
+}
 </script>
 </body></html>

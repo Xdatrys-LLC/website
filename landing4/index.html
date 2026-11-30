@@ -386,16 +386,16 @@ fetch("/api/me", { cache: "no-store" }).then(function (r) { return r.ok ? r.json
       </article>
 
       <article class="plan pro" aria-labelledby="pP">
-        <span class="badge">Coming soon</span>
         <h3 id="pP">Pro</h3>
         <div class="price" data-m="$19.99" data-a="$179.99"><span class="amt">$19.99</span> <small class="per">/ month</small></div>
         <div class="price-note" data-m="or $179.99 a year" data-a="about $15.00 a month, billed yearly">or $179.99 a year</div>
         <ul class="feat">
           <li>Everything in Explorer</li>
-          <li>Private custom maps of any place you choose</li>
-          <li class="tbc">Monthly number of custom maps: to be confirmed</li>
+          <li>Custom maps of any place or photo theme you choose, private to you</li>
+          <li>100 credits a month: a map costs 2, plus 1 per new spot</li>
+          <li>Yours to keep and to download</li>
         </ul>
-        <a class="btn btn-primary" href="#newsletter">Tell me when it opens</a>
+        <a class="btn btn-primary" id="joinP" href="/join/?plan=pro">Join Pro</a>
       </article>
 
     </div>
@@ -774,6 +774,6 @@ if(mob)mob.addEventListener("click",function(e){if(e.target.tagName==="A"){mob.c
 
 renderFeatured();
 </script>
-<script>document.querySelectorAll("#bMonthly,#bAnnual").forEach(function (b) { b.addEventListener("click", function () { document.getElementById("joinE").href = b.id === "bAnnual" ? "/join/?plan=year" : "/join/"; }); });</script>
+<script>document.querySelectorAll("#bMonthly,#bAnnual").forEach(function (b) { b.addEventListener("click", function () { document.getElementById("joinE").href = b.id === "bAnnual" ? "/join/?plan=year" : "/join/"; var p = document.getElementById("joinP"); if (p) p.href = b.id === "bAnnual" ? "/join/?plan=pro&billing=year" : "/join/?plan=pro"; }); });</script>
 </body>
 </html>

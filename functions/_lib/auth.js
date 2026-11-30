@@ -85,7 +85,30 @@ export async function stripe(env, path, params, method) {
 export function planOf(env, priceId) {
   if (priceId === env.PRICE_EXPLORER_MONTH) return ["explorer", "month"];
   if (priceId === env.PRICE_EXPLORER_YEAR) return ["explorer", "year"];
+  if (priceId === env.PRICE_PRO_MONTH) return ["pro", "month"];
+  if (priceId === env.PRICE_PRO_YEAR) return ["pro", "year"];
   return ["unknown", ""];
+}
+// 2026-11-30: top-up credits bought with a one-time payment. Written once per payment page, however often Stripe tells us.
+export const TOPUP_CREDITS = 50;
+export async function grantTopup(env, session) {
+  const meta = session.metadata || {};
+  const email = cleanEmail(meta.email || "");
+  if (!email || meta.kind !== "topup" || session.payment_status !== "paid") return false;
+  await env.MEMBERS.prepare(
+    "INSERT INTO credit_ledger (email, at, month, delta, kind, map_id, note) SELECT ?1, ?2, ?3, ?4, 'topup', NULL, ?5 " +
+    "WHERE NOT EXISTS (SELECT 1 FROM credit_ledger WHERE kind = 'topup' AND note = ?5)")
+    .bind(email, now(), new Date().toISOString().slice(0, 7), -TOPUP_CREDITS, session.id).run();
+  return true;
+}
+// One email through Resend; never throws (a mail problem must not lose a payment or a finished map).
+export async function sendMail(env, to, subject, text, html) {
+  if (!env.RESEND_API_KEY || !validEmail(to || "")) return false;
+  try {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html }) });
+    return r.ok;
+  } catch { return false; }
 }
 // Write a subscription into the members table (from the webhook or the Welcome page).
 export async function saveSubscription(env, email, sub) {
@@ -93,6 +116,9 @@ export async function saveSubscription(env, email, sub) {
   const [plan, interval] = planOf(env, item && item.price && item.price.id);
   const until = sub.current_period_end || (item && item.current_period_end) || 0;   // field moved to the item in newer Stripe versions
   const t = new Date().toISOString();
+  // 2026-11-30: someone with two subscriptions (e.g. an old one ending after a new one was bought) keeps the live one
+  const old = await member(env, email);
+  if (old && old.stripe_customer !== sub.customer && hasAccess(old) && !["active", "trialing", "past_due"].includes(sub.status)) return;
   await env.MEMBERS.prepare(
     `INSERT INTO members (email, stripe_customer, plan, interval, status, paid_until, cancel_at_end, created, updated)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)

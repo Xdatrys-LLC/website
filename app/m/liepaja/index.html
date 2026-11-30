@@ -464,7 +464,7 @@ if (MAP.app) $("backBtn").style.display = "flex";
 // the saved maps are removed from the phone and the app shows the Join screen. Without signal, saved maps keep working.
 if (MAP.app) fetch("/api/me", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(async me => {
   if (!me || me.role !== "none") return;
-  try { for (const n of await caches.keys()) if (n.indexOf("xd-app-map-") === 0) await caches.delete(n); } catch (e) {}
+  try { for (const n of await caches.keys()) if (n.indexOf("xd-app-map-") === 0 && n.indexOf("xd-app-map-custom-") !== 0) await caches.delete(n); } catch (e) {}
   location.replace("/app/");
 }).catch(() => {});
 // ---------------- save for offline (2026-11-13): stores the page, map tiles, photos, texts and tours on the phone ----------------

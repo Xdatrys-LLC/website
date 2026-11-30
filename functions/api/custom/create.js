@@ -38,6 +38,8 @@ export async function onRequestPost({ request, env }) {
   } else return J({ ok: false, error: "Start with a place or a theme." }, 400);
 
   const email = w.email, owner = w.role === "owner";
+  if (!owner && !["active", "trialing"].includes((w.m || {}).status))
+    return J({ ok: false, error: "There is a problem with your last payment. Please update your card on My account, then try again." }, 402);
   const busy = await env.MEMBERS.prepare("SELECT id FROM custom_maps WHERE email = ?1 AND status IN ('queued','building') LIMIT 1").bind(email).first();
   if (busy) return J({ ok: false, error: "One map at a time: your current map is still being made.", busy: busy.id }, 409);
   if ((await aiSpentToday(env)) >= AI_CAP_USD)
@@ -49,9 +51,12 @@ export async function onRequestPost({ request, env }) {
 
   const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
   const steps = ["Choosing the spots", "Checking the pins", "Finding where to stand", "Writing the spot texts", "Finding photos", "Final checks"];
-  await env.MEMBERS.prepare("INSERT INTO custom_maps (id, email, made, status, request, label, size, hold, step, progress) VALUES (?1, ?2, ?3, 'queued', ?4, ?5, ?6, ?7, ?8, ?9)")
+  // inserted only if no other map of this member is waiting or building (two taps at the same moment make one map)
+  const ins = await env.MEMBERS.prepare("INSERT INTO custom_maps (id, email, made, status, request, label, size, hold, step, progress) " +
+      "SELECT ?1, ?2, ?3, 'queued', ?4, ?5, ?6, ?7, ?8, ?9 WHERE NOT EXISTS (SELECT 1 FROM custom_maps WHERE email = ?2 AND status IN ('queued','building')) RETURNING id")
     .bind(id, email, now(), JSON.stringify(req), label, size, hold, "Waiting for the map builder",
-          JSON.stringify({ steps: steps.map((name) => ({ name, done: false })), spots: [] })).run();
+          JSON.stringify({ steps: steps.map((name) => ({ name, done: false })), spots: [] })).first();
+  if (!ins) return J({ ok: false, error: "One map at a time: your current map is still being made." }, 409);
   await ledger(env, email, hold, "hold", id, `held for ${size} spots`);
   return J({ ok: true, id, label, hold, credits: await credits(env, email, owner) });
 }

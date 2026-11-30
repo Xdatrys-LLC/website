@@ -94,7 +94,7 @@ main { padding: 6px 16px calc(28px + env(safe-area-inset-bottom)); max-width: 76
   <input class="search" id="q" type="search" placeholder="Search a city or country" style="display:none" aria-label="Search maps">
   <div class="grid" id="list"></div>
   <p class="store" id="store"></p>
-  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Photos are credited on each spot. Preview version: not yet public.</p>
+  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Photos are credited on each spot.</p>
 </main>
 <div class="sheet" id="instSheet" role="dialog" aria-modal="true" aria-labelledby="instH"><div class="in2">
   <h2 id="instH">Install Xdatrys Maps</h2><div id="instBody"></div>
@@ -205,12 +205,12 @@ async function access() {
   if (!me) return true;                                                     // offline: keep going with what is saved
   $("acct").style.display = "inline-block";
   $("acct").textContent = me.role === "none" ? "Sign in" : "My account";
-  if (me.role === "owner" || me.plan === "pro") $("createBtn").style.display = "block";   // custom maps (C1, 2026-11-24)
-  if (me.role === "owner" || me.plan === "pro") $("mCreate").hidden = false;
+  if (me.role === "owner" || (me.role === "member" && me.plan === "pro")) $("createBtn").style.display = "block";   // custom maps (C1, 2026-11-24)
+  if (me.role === "owner" || (me.role === "member" && me.plan === "pro")) $("mCreate").hidden = false;
   if (me.role === "owner") $("mPersonal").hidden = false;                  // owner's list of hidden/test pages (2026-11-26)
   $("mAcct").textContent = me.role === "none" ? "Sign in" : "My account";
   if (me.role !== "none") return true;
-  try { for (const n of await caches.keys()) if (n.indexOf("xd-app-map-") === 0) await caches.delete(n); } catch (e) {}
+  try { for (const n of await caches.keys()) if (n.indexOf("xd-app-map-") === 0 && n.indexOf("xd-app-map-custom-") !== 0) await caches.delete(n); } catch (e) {}   // custom maps are the member's to keep
   $("tMine").parentNode.style.display = "none";
   $("install").style.display = "none";                                     // install comes after joining
   $("list").innerHTML = `<div class="join"><h2>Join to use the app</h2>
@@ -219,10 +219,22 @@ async function access() {
     <a class="btn go" href="/join/" style="width:100%">Join Explorer</a>
     <p style="margin-top:14px">Already a member? <a href="/account/?next=/app/">Sign in</a></p>
     <p class="small">Free without joining: 3 spots on every map in the <a href="/library/">Map Library</a>.</p></div>`;
+  customList();
   return false;
 }
 
-access().then(ok => ok && fetch("/app/library.json").then(r => r.json())).then(async lib => {
+// 2026-11-30: the custom maps this person made, shown above the library (also after cancelling, decision Q6)
+async function customList() {
+  let d = null;
+  try { d = await (await fetch("/api/custom/mine", { cache: "no-store" })).json(); } catch (e) {}
+  const maps = d && d.ok ? (d.maps || []).filter(m => m.status === "done") : [];
+  if (!maps.length || document.getElementById("customBox")) return;
+  const box = document.createElement("div"); box.id = "customBox"; box.className = "join"; box.style.marginBottom = "14px";
+  box.innerHTML = `<h2>Your custom maps</h2>` + maps.slice(0, 20).map(m => `<p style="margin:10px 0"><a class="btn alt" style="width:100%" href="/app/c/${m.id}/">${esc(m.label)}</a></p>`).join("");
+  $("list").parentNode.insertBefore(box, $("list"));
+}
+
+access().then(ok => { if (ok) customList(); return ok; }).then(ok => ok && fetch("/app/library.json").then(r => r.json())).then(async lib => {
   if (!lib) return;
   LIB = lib; await refreshSaved();
   let t = null; try { t = localStorage.getItem("xd-app-tab"); } catch (e) {}

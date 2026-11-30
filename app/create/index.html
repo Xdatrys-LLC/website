@@ -218,7 +218,7 @@ select { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padd
     <h2>How many spots?</h2>
     <p class="sub">Spots we have already checked cost no credits, so the real cost is often lower. <span id="credLine"></span></p>
     <div class="sizes" id="sizes"></div>
-    <p class="note">Waiting times are our targets for now, not yet measured. You will see each spot appear as it is ready, and we email you when the map is finished.</p>
+    <p class="note">Usually ready within the time shown, sometimes longer. You can leave the page: we email you when the map is finished. Maps are made automatically with AI and checked automatically, so they may contain mistakes.</p>
   </section>
 
   <!-- 5: check and create (phone) -->
@@ -234,7 +234,7 @@ select { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padd
 
 <nav class="bar" id="bar"><button class="prev" id="prev">Back</button><button class="next" id="next">Next</button></nav>
 <footer class="legal"><a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/faq/">FAQ</a> &middot; Contact: <a href="mailto:info@xdatrys.com">info@xdatrys.com</a> &middot; Xdatrys LLC, 44 Rue Pasquier, 75008 Paris, France</footer>
-<div class="done" id="done" role="dialog" aria-modal="true"><div><h2>Request ready</h2>
+<div class="done" id="done" role="dialog" aria-modal="true"><div><h2>Not created</h2>
   <p id="doneTxt"></p><button id="doneOk">OK</button></div></div>
 
 <script>
@@ -243,7 +243,7 @@ const THEMES = [["top","⭐","Top sights"],["landmarks","🗽","Monuments & land
   ["religious","⛪","Churches & temples"],["viewpoints","🔭","Viewpoints & skylines"],["oldtown","🏘️","Old town & streets"],["rivers","🌊","Rivers & lakes"],
   ["bridges","🌉","Bridges"],["coast","🏖️","Beaches & coast"],["mountains","⛰️","Mountains"],["nature","🌿","Nature & waterfalls"],["gardens","🌷","Parks & gardens"],
   ["museums","🖼️","Museums"],["markets","🛍️","Markets & food"],["streetart","🎨","Street art"],["night","🌃","Night & lights"],["ruins","🏺","Ruins"]];
-const SIZES = [[5, 7, "about 5 min"], [10, 12, "about 10 min"], [20, 22, "about 20 min"]];
+const SIZES = [[5, 7, "about 10 min"], [10, 12, "about 15 min"], [20, 22, "about 30 min"]];
 const KIND = { country: "Country", region: "Region", town: "Town", island: "Island", islands: "Islands", area: "Area", park: "Park", mountain: "Mountain" };
 const S = { mode: null, place: null, theme: null, cont: "", ctry: null, reg: null, layers: ["top"], size: 10 };
 const wide = () => matchMedia("(min-width: 900px)").matches;
@@ -385,13 +385,14 @@ function summary() {
   const sz = SIZES.find((s) => s[0] === S.size);
   const html = `<h3>Your map</h3><dl><dt>Where</dt><dd>${esc(where()) || "<span style='color:var(--soft);font-weight:400'>not chosen yet</span>"}</dd>
     <dt>Shows</dt><dd>${esc(lay) || "<span style='color:var(--soft);font-weight:400'>choose at least one theme</span>"}</dd>
-    <dt>Spots</dt><dd>${S.size}</dd><dt>Credits</dt><dd>up to ${sz[1]}${CRED ? (CRED.owner ? " (owner: no limit)" : ` of your ${CRED.available} left`) : ""}</dd><dt>Ready in</dt><dd>${sz[2]} (target)</dd></dl>`;
+    <dt>Spots</dt><dd>${S.size}</dd><dt>Credits</dt><dd>up to ${sz[1]}${CRED ? (CRED.owner ? " (owner: no limit)" : ` of your ${CRED.available} left`) : ""}</dd><dt>Ready in</dt><dd>${sz[2]}</dd></dl>`;
   $("sumWide").innerHTML = html; $("sumPhone").innerHTML = html;
   if (CRED && $("credLine")) $("credLine").textContent = CRED.owner ? "Owner: no credit limit." : `You have ${CRED.available} credits left this month.`;
   $("createWide").disabled = $("createPhone").disabled = !ready();
 }
 let CRED = null, BUSY = false;
 function say(msg) { $("doneTxt").textContent = msg; $("done").classList.add("open"); }
+function title(t) { $("done").querySelector("h2").textContent = t; }
 async function create() {
   if (!ready() || BUSY) return;
   BUSY = true; $("createWide").disabled = $("createPhone").disabled = true;
@@ -400,7 +401,7 @@ async function create() {
   try {
     const r = await fetch("/api/custom/create", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const d = await r.json();
-    if (!d.ok) { say(d.error || "Something went wrong. Nothing was charged."); if (d.busy) watch(d.busy); return; }
+    if (!d.ok) { title("Not created"); say((d.error || "Something went wrong. Nothing was charged.") + (d.credits && !d.credits.owner ? " You can buy 50 more credits on My account." : "")); if (d.busy) watch(d.busy); return; }
     CRED = d.credits; watch(d.id);
   } catch (e) { say("No connection. Your map was not created and nothing was charged."); }
   finally { BUSY = false; summary(); }
@@ -451,7 +452,9 @@ async function watch(id) {
       : `<p style="font-weight:700;font-size:17px">${esc(m.error || m.step || "")}</p>`}
     <ul style="list-style:none;padding:0;margin:8px 0">${steps}</ul>${spots ? `<h3 style="margin:14px 0 4px">Spots</h3><ul style="list-style:none;padding:0;margin:0">${spots}</ul>` : ""}
     ${waiting ? `<button class="btn" id="cancelMap" style="background:transparent;color:var(--ink);border:1.5px solid var(--line);width:100%;margin-top:12px">Cancel this map (credits given back)</button>` : ""}
-    ${m.status === "done" && m.result && m.result.url ? `<a class="btn" href="${esc(m.result.url)}" style="background:#FF00FF">Open your map</a>` : ""}
+    ${m.status === "done" && m.result && m.result.url ? `<a class="btn" href="${esc(m.result.url)}" style="background:#FF00FF">Open your map</a>
+      <a class="btn" href="${esc(m.result.url)}map.kmz" download style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Download KMZ (Google My Maps)</a>
+      <a class="btn" href="${esc(m.result.url)}map.gpx" download style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Download GPX (other map apps)</a>` : ""}
     ${m.status === "done" || m.status === "failed" || m.status === "cancelled"
       ? `<a class="btn" href="/app/create/?new=1">Create another map</a>`
       : `<p class="note" style="margin:12px 2px 0">One map at a time: you can create the next one when this one is finished. You can leave this page; the map carries on and we keep it here for you.</p>`}
@@ -478,7 +481,7 @@ async function myMaps() {
     if (live && !/[?&]new=1/.test(location.search)) return watch(live.id);   // a map being made: show its progress (?new=1: the form)
     if (!(d.maps || []).length) return;
     const st = { done: "Ready", failed: "Failed, no credits used", cancelled: "Cancelled" };
-    const list = d.maps.slice(0, 6).map((m) => `<li style="padding:10px 0;border-top:1px solid var(--line);cursor:pointer" data-id="${m.id}"><b>${esc(m.label)}</b><br><span style="color:var(--soft);font-size:14px">${count(m)} · ${st[m.status] || m.status}</span></li>`).join("");
+    const list = d.maps.slice(0, 30).map((m) => `<li style="padding:10px 0;border-top:1px solid var(--line);cursor:pointer" data-id="${m.id}"><b>${esc(m.label)}</b><br><span style="color:var(--soft);font-size:14px">${count(m)} · ${st[m.status] || m.status}</span></li>`).join("");
     const box = document.createElement("div"); box.className = "sum"; box.style.marginTop = "16px";
     box.innerHTML = `<h3>Your custom maps</h3><ul style="list-style:none;padding:0;margin:0">${list}</ul>`;
     box.onclick = (e) => { const li = e.target.closest("li"); if (li) watch(li.dataset.id); };
@@ -489,13 +492,20 @@ $("createWide").onclick = create; $("createPhone").onclick = create;
 $("doneOk").onclick = () => $("done").classList.remove("open");
 addEventListener("resize", show);
 
-// ---- Pro members and the owner only (Pro is not on sale yet) ----
-fetch("/api/me", { cache: "no-store", credentials: "same-origin" }).then((r) => r.json()).then((me) => {
-  if (me.role === "owner" || me.plan === "pro") return myMaps();
+// ---- creating is for Pro members and the owner; anyone signed in keeps access to the maps they made ----
+fetch("/api/me", { cache: "no-store", credentials: "same-origin" }).then((r) => r.json()).then(async (me) => {
+  if (me.role === "owner" || (me.role === "member" && me.plan === "pro")) return myMaps();
+  let kept = [];
+  try { const d = await (await fetch("/api/custom/mine", { credentials: "same-origin", cache: "no-store" })).json(); kept = d.maps || []; } catch (e) {}
+  const mine = kept.length ? `<h3>Your custom maps</h3><ul style="padding-left:18px">` + kept.map((m) => `<li style="margin:8px 0"><b>${esc(m.label)}</b><br>
+    <a style="color:var(--cyan)" href="/app/c/${m.id}/">Open</a> · <a style="color:var(--cyan)" href="/app/c/${m.id}/map.kmz" download>KMZ</a> · <a style="color:var(--cyan)" href="/app/c/${m.id}/map.gpx" download>GPX</a></li>`).join("") + `</ul>` : "";
+  const member = me.role === "member";
   $("wrap").innerHTML = `<div class="gate"><h2 style="margin-top:0">Custom maps are part of Pro</h2>
     <p>Pro members create their own photo maps of any place, or of a theme such as castles or mountains across a country.</p>
-    <p><b>Pro is coming soon.</b> Explorer members already get every spot on every map in the library.</p>
-    <a class="btn" href="/pricing/">See the plans</a></div>`;
+    <p><b>$19.99 a month or $179.99 a year</b>, with everything in Explorer. Cancel any time.</p>
+    <a class="btn" href="/join/?plan=pro">${member ? "Upgrade to Pro" : "Join Pro"}</a>
+    ${me.signedIn ? "" : `<a class="btn" href="/account/?next=/app/create/" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Sign in</a>`}
+    ${mine}</div>`;
   $("bar").style.display = "none"; $("dots").style.display = "none";
 }).catch(() => {});
 

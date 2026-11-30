@@ -46,9 +46,9 @@ export async function credits(env, email, owner) {
            todayLeft: owner ? 9999 : Math.max(0, DAILY - today), month: cur };
 }
 
-export async function ledger(env, email, delta, kind, mapId, note) {
+export async function ledger(env, email, delta, kind, mapId, note, at) {   // at: time of the original hold (give-backs count in its month)
   await env.MEMBERS.prepare("INSERT INTO credit_ledger (email, at, month, delta, kind, map_id, note) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
-    .bind(email, now(), month(), delta, kind, mapId || null, note || null).run();
+    .bind(email, now(), month(at || now()), delta, kind, mapId || null, note || null).run();
 }
 
 export async function aiSpentToday(env) {
