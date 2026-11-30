@@ -158,7 +158,7 @@ fetch("/api/me", { cache: "no-store" }).then(r => r.json()).then(me => {
       ${me.canManage ? `<button class="btn alt" onclick="portal(this)">Manage or cancel</button>` : ""}${isOwner ? "" : signout}</div></div>
       <p class="soft">Manage opens Stripe's secure page: change monthly/yearly, update your card, see invoices, or cancel.</p>`;
   if (q.get("upgraded")) $("out").insertAdjacentHTML("afterbegin", `<div class="card"><b>Thank you.</b> Your change is made. If the plan below has not changed yet, reload in a few seconds.</div>`);
-  if (me.role === "member" && me.plan === "explorer") $("out").insertAdjacentHTML("beforeend",
+  if ((me.role === "member" || (me.role === "owner" && me.status === "active")) && me.plan === "explorer") $("out").insertAdjacentHTML("beforeend",
     `<div class="card"><b>Pro: your own custom maps</b><p class="soft">A photo map of any place you plan to visit, made for you. $19.99 a month or $179.99 a year, and everything in Explorer.</p><a class="btn go" href="/join/?plan=pro">Upgrade to Pro</a></div>`);
   custom(me);
   addPair();

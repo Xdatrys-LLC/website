@@ -27,7 +27,9 @@ export async function onRequestPost({ request, env }) {
     } catch (e) { return failed; }
   }
 
-  if (w.role === "member") {
+  // the owner may also hold a paid membership: treat them as a member, so they are never sold a second subscription
+  const paying = w.role === "member" || (w.role === "owner" && !!m.stripe_customer && ["active", "trialing"].includes(m.status));
+  if (paying) {
     if (plan === "explorer" || m.plan === "pro") return J({ ok: false, error: "You are already a member.", url: "/account/" }, 409);
     // Explorer -> Pro: change the existing subscription on Stripe's own confirmation page, so nobody pays twice
     try {

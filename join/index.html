@@ -138,7 +138,7 @@ function draw() {
   $("bM").classList.toggle("on", I === "month"); $("bY").classList.toggle("on", I === "year");
   $("price").innerHTML = PRICE[P][I][0]; $("note").textContent = PRICE[P][I][1];
   $("featE").hidden = P !== "explorer"; $("featP").hidden = P !== "pro";
-  const member = ME && ME.role === "member";
+  const member = ME && (ME.role === "member" || (ME.role === "owner" && ["active", "trialing"].includes(ME.status)));
   let label = "Continue to secure payment", off = false, msg = "";
   if (member && ME.plan === "pro") { label = "You are already a Pro member"; off = true; }
   else if (member && P === "explorer") { label = "You are already a member"; off = true; }
