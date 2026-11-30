@@ -9,9 +9,10 @@ import { kml, kmz, gpx, offline } from "../../_lib/custom_files.js";
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", json: "application/json", jpg: "image/jpeg",
   jpeg: "image/jpeg", png: "image/png", webp: "image/webp", css: "text/css" };
 
-const MENU = (id) => `<style>#mGate{display:none!important}#xdKeep a{text-decoration:none;color:inherit}</style>
+const MENU = (id, own) => `<style>#mGate{display:none!important}#xdKeep a{text-decoration:none;color:inherit}</style>
 <script>(function(){var m=document.getElementById("menu");if(!m||document.getElementById("xdKeep"))return;var d=document.createElement("div");d.id="xdKeep";
-d.innerHTML='<a class="mrow" href="/app/c/${id}/map.kmz" download><span class="ico">💾</span>Download for Google My Maps (KMZ)</a>'+
+d.innerHTML='${own ? `<a class="mrow" href="/personal/photos/?id=${id}"><span class="ico">📷</span>Correct photos (owner)</a>` : ""}'+
+'<a class="mrow" href="/app/c/${id}/map.kmz" download><span class="ico">💾</span>Download for Google My Maps (KMZ)</a>'+
 '<a class="mrow" href="/app/c/${id}/map.gpx" download><span class="ico">🧭</span>Download for other map apps (GPX)</a>'+
 '<a class="mrow" href="/app/create/"><span class="ico">➕</span>Your custom maps</a>'+
 '<div style="padding:8px 14px 10px;font-size:12px;line-height:1.45;color:var(--soft)">Made for you with AI and automatic checks: it may contain mistakes. Check opening hours and local rules. Tell us at info@xdatrys.com.</div>';
@@ -55,7 +56,7 @@ export async function onRequestGet({ request, env, params }) {
   const obj = await get(rest);
   if (!obj) return new Response("Not found", { status: 404 });
   const ext = (rest.split(".").pop() || "").toLowerCase();
-  const headers = { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "private, max-age=300", "x-robots-tag": "noindex" };
-  if (rest === "index.html") return new Response((await obj.text()).replace("</body>", MENU(id) + "\n</body>"), { headers });
+  const headers = { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": rest === "spots.json" ? "private, no-cache" : "private, max-age=300", "x-robots-tag": "noindex" };   // spots.json can be corrected
+  if (rest === "index.html") return new Response((await obj.text()).replace("</body>", MENU(id, w.role === "owner") + "\n</body>"), { headers });
   return new Response(obj.body, { headers });
 }

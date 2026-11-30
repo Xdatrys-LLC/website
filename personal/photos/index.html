@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Correct photos · Xdatrys</title>
+<!-- 2026-11-30: owner-only photo corrections on custom maps (/personal/photos/). Changes apply at once (functions/api/custom/fix.js). -->
+<style>
+:root{--bg:#09090f;--card:#16161f;--ink:#eee;--soft:rgba(255,255,255,.62);--m:#FF00FF;--c:#00C2FF}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;padding:16px;max-width:720px;margin:0 auto}
+h1{font-size:24px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 8px}
+p.s{color:var(--soft);font-size:14px;line-height:1.5;margin:0 0 12px}
+a{color:var(--c)}
+a.i{display:block;background:var(--card);color:var(--ink);text-decoration:none;padding:13px 14px;border-radius:10px;margin:6px 0;font-size:16px}
+a.i small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}
+.spot{background:var(--card);border-radius:12px;padding:12px;margin:14px 0;border:2px solid transparent}
+.spot.over{border-color:var(--m)}
+.spot img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:8px;background:#000}
+.none{border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:34px 10px;text-align:center;color:var(--soft);font-size:14px}
+.cr{color:var(--soft);font-size:12px;margin:5px 0 8px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button,.pick{font:inherit;font-size:14px;border:0;border-radius:8px;padding:10px 14px;background:#2a2a38;color:var(--ink);cursor:pointer}
+.pick{background:var(--m);color:#000;font-weight:600}
+button:disabled{opacity:.5}
+input[type=text],select{font:inherit;font-size:15px;width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #333344;background:#0f0f17;color:var(--ink);margin-top:8px}
+.msg{font-size:13.5px;margin-top:8px;color:var(--c);min-height:1em}
+</style></head><body>
+<a href="/personal/">‹ Personal</a>
+<h1 id="h">Correct photos</h1>
+<p class="s" id="intro"></p>
+<div id="list"><p class="s">Loading…</p></div>
+<script>
+const $ = (i) => document.getElementById(i);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ID = new URLSearchParams(location.search).get("id");
+const REASONS = ["Wrong place or building", "Aerial view", "Painting, old or black-and-white", "Too far or hard to see", "Poor photo", "Other"];
+let SPOTS = [], LIB = [], LIBKEY = "", LIBSPOTS = [];
+const norm = (s) => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const getJ = (u) => fetch(u, { cache: "no-store" }).then((r) => r.json());
+
+async function maps() {
+  const j = await getJ("/api/custom/fix");
+  if (!j.ok) { $("list").innerHTML = `<p class="s">${esc(j.error)}</p>`; return; }
+  $("intro").textContent = "Choose a custom map.";
+  $("list").innerHTML = j.maps.map((m) => `<a class="i" href="?id=${esc(m.id)}">${esc(m.label)}<small>${esc(m.size)} spots · ${new Date(m.made * 1000).toLocaleDateString()}${m.mine ? "" : " · a member's map"}</small></a>`).join("")
+    || `<p class="s">No finished custom maps yet.</p>`;
+}
+
+function libPhoto(s) {                                   // the same sight's current photo on the library map, if it differs
+  const l = LIBSPOTS.find((x) => norm(x.name) === norm(s.name));
+  if (!l || !l.photo || !l.photo.file) return null;
+  const key = (p) => p ? [p.artist, p.source_url || "", p.zoom || ""].join("|") : "";
+  return key(l.photo) === key(s.photo) ? null : l.photo;
+}
+
+function card(s) {
+  const p = s.photo, l = libPhoto(s);
+  return `<div class="spot" data-rank="${s.rank}">
+    <h2>${s.rank}. ${esc(s.name)}</h2>
+    ${p ? `<img src="/app/c/${ID}/${esc(p.file)}" alt="${esc(s.name)}" loading="lazy"><div class="cr">${esc(p.artist)}</div>` : `<div class="none">No photo. Drag one here or choose one below.</div>`}
+    <select aria-label="Why was it wrong?"><option value="">Why was it wrong? (optional)</option>${REASONS.map((r) => `<option>${r}</option>`).join("")}</select>
+    <input type="text" value="© Xdatrys LLC" aria-label="Photo credit">
+    <div class="row"><label class="pick">Use my photo<input type="file" accept="image/*" hidden></label>
+      ${p ? `<button data-do="delete">Delete photo</button>` : ""}
+      ${l ? `<button data-do="library">Use the library map's photo</button>` : ""}
+      ${s.changed ? `<button data-do="undo">Undo</button>` : ""}</div>
+    <div class="msg" role="status"></div></div>`;
+}
+
+function draw(rank, text) {
+  const el = document.querySelector(`.spot[data-rank="${rank}"]`), s = SPOTS.find((x) => x.rank === rank);
+  el.outerHTML = card(s);
+  const n = document.querySelector(`.spot[data-rank="${rank}"]`);
+  n.querySelector(".msg").textContent = text || "";
+  wire(n);
+}
+
+async function shrink(blob) {                            // 480 px wide JPEG, turned the right way up; location data is not kept
+  const img = await createImageBitmap(blob, { imageOrientation: "from-image" });
+  const w = Math.min(480, img.width), h = Math.round(img.height * w / img.width);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  c.getContext("2d").drawImage(img, 0, 0, w, h);
+  return new Promise((ok, no) => c.toBlob((b) => b ? ok(b) : no(new Error("no picture")), "image/jpeg", 0.86));
+}
+
+async function send(el, action, body, meta) {
+  const rank = +el.dataset.rank, s = SPOTS.find((x) => x.rank === rank), msg = el.querySelector(".msg");
+  const q = new URLSearchParams({ id: ID, rank, name: s.name, action, reason: el.querySelector("select").value });
+  if (meta) q.set("meta", JSON.stringify(meta));
+  msg.textContent = "Saving…";
+  el.querySelectorAll("button, input").forEach((x) => (x.disabled = true));
+  try {
+    const j = await (await fetch("/api/custom/fix?" + q, { method: "POST", body, headers: body ? { "content-type": "image/jpeg" } : {} })).json();
+    if (!j.ok) throw new Error(j.error);
+    s.photo = j.photo; s.changed = j.changed;
+    draw(rank, "Saved. The map shows it now.");
+  } catch (e) {
+    el.querySelectorAll("button, input").forEach((x) => (x.disabled = false));
+    msg.textContent = e.message || "Not saved. Please try again.";
+  }
+}
+
+async function replace(el, blob, meta) {
+  let small;
+  try { small = await shrink(blob); }
+  catch { el.querySelector(".msg").textContent = "That file could not be opened as a photo. Use a JPG or PNG."; return; }
+  await send(el, "replace", small, meta || { artist: el.querySelector("input[type=text]").value.trim() || "© Xdatrys LLC" });
+}
+
+function wire(el) {
+  el.querySelector("input[type=file]").addEventListener("change", (e) => e.target.files[0] && replace(el, e.target.files[0]));
+  el.querySelectorAll("button[data-do]").forEach((b) => b.addEventListener("click", async () => {
+    if (b.dataset.do !== "library") return send(el, b.dataset.do);
+    const l = libPhoto(SPOTS.find((x) => x.rank === +el.dataset.rank));
+    const r = await fetch(`/app/m/${LIBKEY}/${l.file}`, { cache: "no-store" });
+    if (!r.ok) { el.querySelector(".msg").textContent = "The library photo could not be read."; return; }
+    replace(el, await r.blob(), { artist: l.artist, licence: l.licence, licence_url: l.licence_url, source_url: l.source_url, zoom: l.zoom });
+  }));
+  el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("over"); });
+  el.addEventListener("dragleave", () => el.classList.remove("over"));
+  el.addEventListener("drop", (e) => { e.preventDefault(); el.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) replace(el, f); });
+}
+
+function show() {
+  $("list").innerHTML = `<select id="lib" aria-label="Compare with a library map"><option value="">Compare with a library map: none</option>${LIB.map((m) => `<option value="${esc(m.key)}"${m.key === LIBKEY ? " selected" : ""}>${esc(m.place)}</option>`).join("")}</select>` + SPOTS.map(card).join("");
+  $("lib").addEventListener("change", (e) => library(e.target.value).then(show));
+  document.querySelectorAll(".spot").forEach(wire);
+}
+async function library(key) {
+  LIBKEY = key; LIBSPOTS = [];
+  if (key) try { LIBSPOTS = await getJ(`/app/m/${key}/spots.json`); } catch {}
+}
+
+async function one() {
+  const j = await getJ("/api/custom/fix?id=" + encodeURIComponent(ID));
+  if (!j.ok) { $("list").innerHTML = `<p class="s">${esc(j.error)}</p>`; return; }
+  SPOTS = j.spots;
+  $("h").textContent = j.label;
+  $("intro").innerHTML = `Changes are saved at once. This changes only this custom map. <a href="/app/c/${esc(ID)}/">Open the map</a> · <a href="?">All custom maps</a>`;
+  try { LIB = await getJ("/app/library.json"); } catch {}
+  const place = norm(j.label.split(",")[0]);
+  await library((LIB.find((m) => norm(m.place) === place) || {}).key || "");
+  show();
+}
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());       // a photo dropped beside a card must not replace the page
+(ID ? one() : maps()).catch(() => { $("list").innerHTML = `<p class="s">Could not load. Please reload the page.</p>`; });
+</script>
+</body></html>
