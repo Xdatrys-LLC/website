@@ -7,5 +7,6 @@ Disallow: /api/
 Disallow: /newsletter/drafts/
 Disallow: /maps/files/
 Disallow: /maps/thanks/
+Disallow: /r2tiles/
 
 Sitemap: https://xdatrys.com/sitemap.xml
