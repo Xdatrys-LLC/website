@@ -3,7 +3,7 @@
   "rank": 1,
   "card": {
    "hook": "You're strolling through Cardiff city centre, and there's a whole castle waiting at the end of the street. Rude not to take a photo.",
-   "stand_here": "Stand about 20 m east of the subject, at the phone icon on the map, and face west.",
+   "stand_here": "Stand on the pavement on Castle Street and face north towards the castle entrance gate. The street leads your eye straight up to the gatehouse.",
    "zoom": "Start at 1x to get the street, the gate and a bit of sky in one shot. If people or traffic squeeze your space, drop to 0.5x and keep the castle in the middle so the edges don't stretch, or try 2x for a tighter shot of the gatehouse.",
    "make_it_pop": "Turn on gridlines, line the street up so it leads to the gate, then tap the gatehouse and slide it a little darker so the sky doesn't wash out the stone.",
    "best_time": "Check the light on the day, and go a touch darker if the sky looks bright. Pavements get busy, so wait for a gap in the crowd or take a few shots and pick the one with the clearest view of the gate.",
@@ -64,7 +64,7 @@
   "rank": 2,
   "card": {
    "hook": "You'll back up as far as the pavement allows, and the Principality Stadium will still laugh at you for trying to fit it all in. Good news: a big curvy wall of steel makes a great photo anyway.",
-   "stand_here": "Stand right at the subject: the phone icon on the map marks the spot.",
+   "stand_here": "Head to the spot near Millennium Walk, about 30 m south-west of the numbered pin, at the phone icon on the map. Face north-east so the middle of the stadium fills the view, and angle the phone up a little to catch the roof line.",
    "zoom": "Use zoom 0.5x for one big shot, since you're close and it fits the most wall and roof. Then switch to 1x for details like gates and signs.",
    "make_it_pop": "Turn on the gridlines and line the stadium's vertical edges up with them so the walls don't lean in.",
    "best_time": "Soft light or a bit of cloud suits it nicely. On match or event days it's much busier and some areas may be closed off, so allow extra time and check the official site first.",
@@ -132,7 +132,7 @@
   "rank": 3,
   "card": {
    "hook": "Look at the wall and you'll swear someone has sliced a sea cliff and stood it up in Cardiff Bay. That's the Wales Millennium Centre, and the slate comes in purple, blue, green, grey and black.",
-   "stand_here": "Stand about 65 m south of the subject, at the phone icon on the map, and face north.",
+   "stand_here": "Stand right at the phone icon on the map, which sits at the Wales Millennium Centre itself. Face north-east and the slate walls and the bronze-coloured dome will be in front of you.",
    "zoom": "Start at zoom 1x for a natural view of the whole frontage, and switch to zoom 0.5x if you're too close to fit it all in. Then try zoom 2x or 5x (depending on your phone) to pick out the slate layers, the narrow windows and the dome.",
    "make_it_pop": "Tap the slate, then drag the brightness slider a touch darker so the bronze dome and the sky don't wash out.",
    "best_time": "Soft morning or late afternoon light brings out the slate colours and the glow of the dome. Dusk is worth a go too (use night mode and lean on a wall to keep steady), but the slate looks dull on grey days, so check the weather first.",
@@ -194,7 +194,7 @@
   "rank": 4,
   "card": {
    "hook": "Picture a low, modern building of glass and timber sitting right beside a red-brick Victorian-looking neighbour, with calm bay water behind them. That old-and-new pairing is the Senedd and the Pierhead Building, and it photographs nicely.",
-   "stand_here": "Stand in Roald Dahl Plass, the open plaza on the waterfront in front of the Senedd, next to the Pierhead Building. Face the glass-and-timber frontage with the Pierhead Building alongside it.",
+   "stand_here": "Stand about 50 m north-west of the numbered pin, at the phone icon on the map, and face south-east.",
    "zoom": "Start at 1x to get the whole frontage with the Pierhead Building beside it. If the plaza is busy, drop to 0.5x to keep both buildings and some sky in the frame. For details like the timber and glass, try 2x or 5x, depending on your phone.",
    "make_it_pop": "Turn on gridlines and line the roof edge up with one of the lines so the building doesn't look tilted.",
    "best_time": "Sunrise and dusk are suggested for the bay views, and evening shots of the Senedd and Pierhead are common. There's no single best time, so try one early or late visit if you can.",
@@ -245,7 +245,7 @@
   "rank": 5,
   "card": {
    "hook": "Here's a nice trick: the lawn does half the work. Wide steps, tall columns and a strip of grass in front give you a calm, symmetrical shot that looks like you planned it.",
-   "stand_here": "Stand in Gorsedd Gardens, on the lawns in front of the museum's main entrance. The museum is to the north-west of you, so face north-west with the portico in the middle of your screen.",
+   "stand_here": "Stand about 20 m east of the subject, at the phone icon on the map, and face west.",
    "zoom": "Start at zoom 1x to fit the whole facade. If you're close and it won't fit, drop to 0.5x. For the dome, the sculptures and the lions, try zoom 2x to 5x, depending on your phone.",
    "make_it_pop": "Tap the building, then slide it a little darker if the pale stone looks washed out against the sky.",
    "best_time": "Pick a bright but not harsh moment so the stone shows its detail. The front faces south-east, so mornings are likely to light it best, and an early weekday should mean fewer people on the lawns.",
@@ -254,7 +254,8 @@
    "rules_and_safety": "One third-party guide says selfie sticks usually need the museum's permission, so check with the museum first. It also announced a temporary closure in February 2025, so check the official site for opening times before you go.",
    "challenge": "Look up around the base of the dome, find the lions, and get a close-up of one that looks like it's keeping an eye on you.",
    "good_to_know": "The museum was founded in 1905 and got its royal charter in 1907. Building work began in 1912, but the First World War delayed it, so it opened to the public in 1922, with the official opening in 1927. The architects were Arnold Dunbar Smith and Cecil Brewer, and Sir W. Goscombe John devised the sculpture scheme.",
-   "stand_here_before_gps_rule": "Stand in Gorsedd Gardens, on the lawns in front of the museum's main entrance. The museum is to the north-west of you, so face north-west with the portico in the middle of your screen."
+   "stand_here_before_gps_rule": "Stand in Gorsedd Gardens, on the lawns in front of the museum's main entrance. The museum is to the north-west of you, so face north-west with the portico in the middle of your screen.",
+   "stand_here_before_gate": "Stand in Gorsedd Gardens, on the lawns in front of the museum's main entrance. The museum is to the north-west of you, so face north-west with the portico in the middle of your screen."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -328,7 +329,7 @@
   "rank": 6,
   "card": {
    "hook": "Walk in past the fish counters and look up. There's a whole Victorian roof of ironwork up there, and you're under cover, so a rainy Cardiff day won't spoil the shot.",
-   "stand_here": "Head into Cardiff Market through the St Mary Street or Trinity Street entrance and stand at the phone icon, right in the middle of the market. Start on the ground floor, then go up to the balcony and look down over the stalls.",
+   "stand_here": "Stand about 25 m north-east of the numbered pin, at the phone icon on the map, and face south-west.",
    "zoom": "Use zoom 0.5x for the whole hall and the balcony, then 1x for stalls and signs. For the big H. Samuel clock, stand back outside the High Street entrance and try 2x or more, depending on your phone.",
    "make_it_pop": "Turn on gridlines to keep the hall's upright lines straight, and tap a bright part of the screen, then slide it a little darker so the roof windows don't wash out.",
    "best_time": "Go during normal trading hours, when the stalls are open and busy. Check the official site for times before you set off.",
@@ -337,7 +338,8 @@
    "rules_and_safety": "Ask stallholders before taking close-up photos of them or their products. Works may be going on, so some areas might look different from older pictures.",
    "challenge": "Find the H. Samuel clock, then photograph it with a stallholder's sign or a pile of colourful fruit in the same shot.",
    "good_to_know": "Cardiff Market opened in May 1891 and was designed by the Borough Surveyor, William Harpur. It's been listed since 1975 and is now Grade II*. Around 60 independent traders work here, and the current clock dates from 1963, though a clock has hung there since 1910.",
-   "stand_here_before_gps_rule": "Head into Cardiff Market through the St Mary Street or Trinity Street entrance and stand at the phone icon, right in the middle of the market. Start on the ground floor, then go up to the balcony and look down over the stalls."
+   "stand_here_before_gps_rule": "Head into Cardiff Market through the St Mary Street or Trinity Street entrance and stand at the phone icon, right in the middle of the market. Start on the ground floor, then go up to the balcony and look down over the stalls.",
+   "stand_here_before_gate": "Head into Cardiff Market through the St Mary Street or Trinity Street entrance and stand at the phone icon, right in the middle of the market. Start on the ground floor, then go up to the balcony and look down over the stalls."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -427,7 +429,7 @@
   "rank": 8,
   "card": {
    "hook": "Castle Arcade isn't the big postcard shot of Cardiff, and that's why it's fun. You step off the street, and suddenly it's all Victorian shopfronts, signs and a narrow passage pulling your eye forward.",
-   "stand_here": "Start on Castle Street, at the arcade's end directly opposite Cardiff Castle. Face the entrance with the castle-side street behind you, then walk in and head up to the balcony for a better view.",
+   "stand_here": "Stand about 15 m north of the subject, at the phone icon on the map, and face south.",
    "zoom": "Use zoom 1x for the entrance, since it keeps the shopfronts looking natural. Switch to zoom 0.5x inside to fit in more of the ceiling and sides, and keep your phone level so the lines don't lean.",
    "make_it_pop": "Turn on gridlines and put the entrance in the middle, then tap the brightest part of the arcade and slide it a little darker so bright windows don't wash out.",
    "best_time": "Pick a quieter moment with the shops open, so you get fewer people in the way and a lively arcade. Check opening times before you go, because we can't confirm them. It's indoors, so the arcade's own lighting does a lot of the work.",
@@ -436,7 +438,8 @@
    "rules_and_safety": "",
    "challenge": "Take one vertical shot where the roof and the floor both make it in, with the shopfronts running straight down the edges of the frame.",
    "good_to_know": "Castle Arcade was begun in 1887 and designed by Edwin Seward for the Bute Estate. It was damaged in the Cardiff Blitz in 1941, but it was restored and still looks Victorian. In 1975 it was listed Grade II*, described as the finest of Cardiff's Victorian arcades.",
-   "stand_here_before_gps_rule": "Start on Castle Street, at the arcade's end directly opposite Cardiff Castle. Face the entrance with the castle-side street behind you, then walk in and head up to the balcony for a better view."
+   "stand_here_before_gps_rule": "Start on Castle Street, at the arcade's end directly opposite Cardiff Castle. Face the entrance with the castle-side street behind you, then walk in and head up to the balcony for a better view.",
+   "stand_here_before_gate": "Start on Castle Street, at the arcade's end directly opposite Cardiff Castle. Face the entrance with the castle-side street behind you, then walk in and head up to the balcony for a better view."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -472,7 +475,7 @@
   "rank": 9,
   "card": {
    "hook": "Not long ago this bay was wide mud flats at low tide. Now it's a still, 500-acre freshwater lake, and Mermaid Quay sits on its edge looking very pleased with itself.",
-   "stand_here": "Stand in Roald Dahl Plass, the open oval plaza next to the quay, and face so the Mermaid Quay buildings run along one side with the Wales Millennium Centre beyond. For a second view, the Cardiff Bay Barrage shows the quay across the water, so check the map for the exact spot.",
+   "stand_here": "Stand about 20 m east of the subject, at the phone icon on the map, and face west.",
    "zoom": "Start at zoom 0.5x to fit the whole oval, the quay buildings and the sky in one shot. Switch to 1x for a more natural look at the quay frontage, then try 2x or more (depending on your phone) to pick out the Wales Millennium Centre or the boats.",
    "make_it_pop": "Turn on gridlines, use the curve of the plaza to lead the eye to the quay, tap the buildings, and drag the slider to make it a bit darker if the sky is washed out.",
    "best_time": "Pick a calm, bright time when the plaza isn't too crowded. Evening is also worth a go with night mode, as long as you hold your phone steady against something solid.",
@@ -481,7 +484,8 @@
    "rules_and_safety": "Individual venues in Mermaid Quay have their own rules, so check the official site before you go.",
    "challenge": "Wait for the middle of the plaza to clear, then get one shot with a wide, empty foreground and the quay lined up on the grid.",
    "good_to_know": "Mermaid Quay was designed by Benoy and opened in August 1999, the same year the Cardiff Bay Barrage was completed. The barrage turned the tidal bay into a freshwater lake. Roald Dahl Plass has also appeared in Doctor Who and Torchwood, so you may spot fans taking pictures too.",
-   "stand_here_before_gps_rule": "Stand in Roald Dahl Plass, the open oval plaza next to the quay, and face so the Mermaid Quay buildings run along one side with the Wales Millennium Centre beyond. For a second view, the Cardiff Bay Barrage shows the quay across the water, so check the map for the exact spot."
+   "stand_here_before_gps_rule": "Stand in Roald Dahl Plass, the open oval plaza next to the quay, and face so the Mermaid Quay buildings run along one side with the Wales Millennium Centre beyond. For a second view, the Cardiff Bay Barrage shows the quay across the water, so check the map for the exact spot.",
+   "stand_here_before_gate": "Stand in Roald Dahl Plass, the open oval plaza next to the quay, and face so the Mermaid Quay buildings run along one side with the Wales Millennium Centre beyond. For a second view, the Cardiff Bay Barrage shows the quay across the water, so check the map for the exact spot."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -518,7 +522,7 @@
   "rank": 10,
   "card": {
    "hook": "You're standing in an old coal dock, and nothing about it looks like one. It's now a big oval stage where the dome, the pillars and a 21 m metal fountain are all there to be photographed.",
-   "stand_here": "Stand in Roald Dahl Plass near the northern end, and face south-west toward the Wales Millennium Centre. The bronze dome should fill the background and the Pierhead Building should sit on your right.",
+   "stand_here": "Stand about 20 m north of the subject, at the phone icon on the map, and face south.",
    "zoom": "Start at 1x for the postcard view of the plaza, dome and Pierhead. Go to 0.5x to catch the pillars and the whole curve of the oval, or 2x-5x (depending on your phone) to pick out the dome or the Water Tower on its own.",
    "make_it_pop": "Tap the dome, then slide the brightness down a touch so the bronze and the sky don't wash out.",
    "best_time": "Go when the Plass is quiet so people don't fill your foreground. The pillars are lit up and look most striking after dark, so switch on night mode and hold the phone steady against your body. For the Water Tower, wait until the water is flowing, because it only runs in an on-and-off stream.",
@@ -527,7 +531,8 @@
    "rules_and_safety": "Markets and events often fill or fence off parts of the Plass, so check the official site if you're planning around a particular view. One page calls it a safe place for children to run and cycle, away from traffic.",
    "challenge": "Turn round, frame the Water Tower with the pillars beside it, and take the shot just as the water is streaming down.",
    "good_to_know": "The oval is the old West Bute Dock, which opened in 1839 and helped make Cardiff a huge coal port. The last coal left in 1964, and the dock was later filled in. The space opened in April 2000 as the Oval Basin and was renamed after Cardiff-born author Roald Dahl in 2002.",
-   "stand_here_before_gps_rule": "Stand in Roald Dahl Plass near the northern end, and face south-west toward the Wales Millennium Centre. The bronze dome should fill the background and the Pierhead Building should sit on your right."
+   "stand_here_before_gps_rule": "Stand in Roald Dahl Plass near the northern end, and face south-west toward the Wales Millennium Centre. The bronze dome should fill the background and the Pierhead Building should sit on your right.",
+   "stand_here_before_gate": "Stand in Roald Dahl Plass near the northern end, and face south-west toward the Wales Millennium Centre. The bronze dome should fill the background and the Pierhead Building should sit on your right."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -638,7 +643,7 @@
   "rank": 12,
   "card": {
    "hook": "The Pierhead Building looks like someone refused to leave any space undecorated: red terracotta, carved friezes, gargoyles, hexagonal chimneys and a clock tower, all in one go. Your phone will love it.",
-   "stand_here": "Stand in Roald Dahl Plass, the square at the entrance to the West Bute Dock, east of the Industrial and Maritime Museum. Face across the water to the south-facing red frontage and clock tower, with the Ivor Novello statue close by.",
+   "stand_here": "Stand about 45 m south-east of the subject, at the phone icon on the map, and face north-west.",
    "zoom": "Start at zoom 0.5x so the whole front and clock tower fit, then try 1x for a tidier, less stretched look. Hold your phone upright, because the building is tall and fairly close.",
    "make_it_pop": "Switch on gridlines to keep the tower straight, and put the Ivor Novello statue low in the foreground to add depth.",
    "best_time": "Summer evenings are lovely if you want the Cardiff Bay Ferris wheel lit up in your shot, and that works best from the side of the building. Otherwise, pick a day with clear light on the front.",
@@ -704,7 +709,7 @@
   "rank": 13,
   "card": {
    "hook": "A Victorian shopping arcade is hiding behind a three-storey Pennant stone and red brick front, and the little central canopy is basically asking for its photo to be taken. Grab the frame from outside first, then go in for a second one.",
-   "stand_here": "Stand on The Hayes, opposite the arcade's Grade II entrance block at the south end of the old Morgan's department store. The arcade lies to the west of you, so face the central canopy and shopfronts.",
+   "stand_here": "Stand right at the subject: the phone icon on the map marks the spot.",
    "zoom": "Start at 1x for the entrance front. If the pavement is busy and you can't step back, switch to 0.5x to fit the whole facade in. Inside, 0.5x is great for the roof and the long view of shopfronts, and 2x or more (depending on your phone) picks out the fancy details above the shops.",
    "make_it_pop": "Turn on gridlines and line the canopy up with the middle vertical line, then tap the brightest part of the facade and slide the brightness down a touch so the sky and stonework keep their detail.",
    "best_time": "Daytime gives you a clear view of the facade. An earlier, quieter hour usually means fewer people in your frame, both outside and in the passage.",
@@ -713,7 +718,8 @@
    "rules_and_safety": "Photography inside is generally fine, but ask shop staff before you spend long shooting. At busy times keep your phone handheld and move quickly so you don't block the narrow passage. Shop hours and photo rules can vary, so check the official site before you go.",
    "challenge": "Take one shot of the front from The Hayes, then one looking down the passage, and see if you can spot a Venetian window or an old wooden storefront in either.",
    "good_to_know": "The Royal Arcade is the oldest shopping arcade in Cardiff. It was built in 1858 and is Grade II listed. It runs between The Hayes and St Mary Street, partly under the old David Morgan's department store, and was refurbished in 2007-2008. You'll still find independent shops inside, like Wally's Delicatessen and sellers of Welsh textiles, gifts and homeware.",
-   "stand_here_before_gps_rule": "Stand on The Hayes, opposite the arcade's Grade II entrance block at the south end of the old Morgan's department store. The arcade lies to the west of you, so face the central canopy and shopfronts."
+   "stand_here_before_gps_rule": "Stand on The Hayes, opposite the arcade's Grade II entrance block at the south end of the old Morgan's department store. The arcade lies to the west of you, so face the central canopy and shopfronts.",
+   "stand_here_before_gate": "Stand on The Hayes, opposite the arcade's Grade II entrance block at the south end of the old Morgan's department store. The arcade lies to the west of you, so face the central canopy and shopfronts."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -769,7 +775,7 @@
   "rank": 14,
   "card": {
    "hook": "Picture a fountain, flower beds and trees, with a big white stone dome and a clock tower rising behind them. That's Cardiff City Hall, and its four gilded clock dials are each 3.7 m across, so they really do glow against the sky.",
-   "stand_here": "Stand in Alexandra Gardens, the park behind City Hall where the back of the building faces the park, and face the building. You'll get flower beds, fountain and trees in front, with the clock tower rising behind.",
+   "stand_here": "Stand about 60 m south-east of the subject, at the phone icon on the map, and face north-west.",
    "zoom": "Start at zoom 0.5x to squeeze the flower beds, fountain and building into one frame. Switch to 1x for a calmer, less stretched look, then try 2x-5x (depending on your phone) to home in on the clock tower and its gilded dials.",
    "make_it_pop": "Turn on the gridlines and line the tower up with a vertical line so it stands tall instead of leaning.",
    "best_time": "Spring is lovely when the cherry blossom is out. Early morning is usually quieter, so fewer people wander across your picture.",
@@ -778,7 +784,8 @@
    "rules_and_safety": "Photography rules inside City Hall can vary, so check the official site before you go.",
    "challenge": "Can you get cherry blossom or flowers along the bottom of your shot and the clock tower standing perfectly straight at the top?",
    "good_to_know": "City Hall opened on 29 October 1906 and is Grade I listed. It's built of white Portland stone in the Edwardian Baroque style, and the clock tower is 59 m high. The fountains in the front pool date from 1969.",
-   "stand_here_before_gps_rule": "Stand in Alexandra Gardens, the park behind City Hall where the back of the building faces the park, and face the building. You'll get flower beds, fountain and trees in front, with the clock tower rising behind."
+   "stand_here_before_gps_rule": "Stand in Alexandra Gardens, the park behind City Hall where the back of the building faces the park, and face the building. You'll get flower beds, fountain and trees in front, with the clock tower rising behind.",
+   "stand_here_before_gate": "Stand in Alexandra Gardens, the park behind City Hall where the back of the building faces the park, and face the building. You'll get flower beds, fountain and trees in front, with the clock tower rising behind."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -848,7 +855,7 @@
   "rank": 15,
   "card": {
    "hook": "Picture a ring of pale stone columns, and in the middle a soldier, a sailor and an airman, each holding a wreath high. It's quiet, it's tidy, and it photographs beautifully.",
-   "stand_here": "Stand at the phone icon on the map, on the central path of Alexandra Gardens in Cathays Park. Face the circular colonnade and let the path lead your eye straight to it.",
+   "stand_here": "Stand about 35 m south-west of the subject, at the phone icon on the map, and face north-east.",
    "zoom": "Start at zoom 1x for the classic straight-on view. Try 0.5x if you want the whole colonnade and gardens (keep the phone level), and 2x to get closer to the bronze figures.",
    "make_it_pop": "Turn on gridlines, line the columns up with the vertical lines, then tap the colonnade and make the picture a touch darker so the pale stone keeps its detail against the sky.",
    "best_time": "Early morning or late afternoon gives softer light on the stone and fewer people in the gardens.",
@@ -857,7 +864,8 @@
    "rules_and_safety": "This is a place of remembrance, so be thoughtful and avoid intrusive shots during commemorative events.",
    "challenge": "Get all the columns in the frame with a little space around them, nothing cut off and the horizon dead level.",
    "good_to_know": "Sir Ninian Comper designed the memorial and the Prince of Wales unveiled it on 12 June 1928. It remembers those who died in the First World War, and a plaque for the Second World War was added in 1949. It is Grade II* listed.",
-   "stand_here_before_gps_rule": "Stand at the phone icon on the map, on the central path of Alexandra Gardens in Cathays Park. Face the circular colonnade and let the path lead your eye straight to it."
+   "stand_here_before_gps_rule": "Stand at the phone icon on the map, on the central path of Alexandra Gardens in Cathays Park. Face the circular colonnade and let the path lead your eye straight to it.",
+   "stand_here_before_gate": "Stand at the phone icon on the map, on the central path of Alexandra Gardens in Cathays Park. Face the circular colonnade and let the path lead your eye straight to it."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -889,7 +897,7 @@
   "rank": 16,
   "card": {
    "hook": "A stone bear, a pack of baboons and a seal are all trying to climb over the same wall, and nobody on the pavement seems surprised. Give them a minute and you'll start picking favourites.",
-   "stand_here": "Stand on the pavement to the left of the main castle entrance, facing the castle. From here the animals look like they're scrambling over the wall from the park side.",
+   "stand_here": "Stand right at the subject: the phone icon on the map marks the spot.",
    "zoom": "Start at 1x for a close, straight-on shot. Try 2x to pick out one face without stepping off the pavement, or 0.5x to squeeze in the whole row. Keep your phone level so the wall doesn't bend.",
    "make_it_pop": "Turn on gridlines and line one up with the top of the wall, then tap an animal's face and slide it a little darker if the pale stone looks too bright.",
    "best_time": "Soft, even daylight shows off the carving best. Early in the day the pavement is likely to be quieter, so you'll get a cleaner frame.",
@@ -898,7 +906,8 @@
    "rules_and_safety": "The wall is free to view from Castle Street and you don't need a ticket. Keep an eye on passing people and traffic while you line up your shot.",
    "challenge": "Find the anteater, the pelican and the beaver, and get all three in one photo (or a quick trio of photos if they won't line up).",
    "good_to_know": "William Burges designed the wall in the 1860s for the third Marquess of Bute, but it wasn't built until around 1890, after he'd died. Thomas Nicholls carved the first animals, and Alexander Carrick added six more in 1931. The wall was moved about 50 metres when the road was widened, it's Grade I listed, and the 2010 restoration gave the anteater a new nose and the animals new glass eyes.",
-   "stand_here_before_gps_rule": "Stand on the pavement to the left of the main castle entrance, facing the castle. From here the animals look like they're scrambling over the wall from the park side."
+   "stand_here_before_gps_rule": "Stand on the pavement to the left of the main castle entrance, facing the castle. From here the animals look like they're scrambling over the wall from the park side.",
+   "stand_here_before_gate": "Stand on the pavement to the left of the main castle entrance, facing the castle. From here the animals look like they're scrambling over the wall from the park side."
   },
   "selfie_research": {
    "selfie_spots": [
@@ -953,7 +962,7 @@
   "rank": 17,
   "card": {
    "hook": "Picture a 500-year-old tower rising over a street of ordinary shops, like it wandered in and decided to stay. That's Church Street in Cardiff, and the tower at the end of it is the star.",
-   "stand_here": "Stand on Church Street and look down the street toward the church tower, which closes off the far end. That's the straight-on postcard view.",
+   "stand_here": "Stand about 75 m south-west of the subject, at the phone icon on the map, and face north-east.",
    "zoom": "Start at 1x to get the street and the tower in together. If the tower won't fit, tap 0.5x. Then try 2x to 5x (depending on your phone) for the battlements and pinnacles, using the zoom buttons rather than pinching.",
    "make_it_pop": "Tap the tower, then slide it a touch darker if the sky is bright so the grey stone keeps its detail.",
    "best_time": "Early in the day the street is likely to be quieter, which gives you a cleaner view. Soft daylight suits the grey stone best.",
@@ -962,7 +971,8 @@
    "rules_and_safety": "The church interior and churchyard garden may have set opening times, so check the official site before you go. If you want to climb the tower, check that too, as access may be limited.",
    "challenge": "Take one wide shot with a few people in the street to show how tall the tower is, then one close-up of the battlements. Which one looks more like a postcard?",
    "good_to_know": "The church dates back to 1180 and was rebuilt in the later 1400s after being sacked in 1404. The pinnacled tower is usually dated to about 1490 and is over 40 metres high. Apart from Cardiff Castle, it's the only medieval building left in the city centre.",
-   "stand_here_before_gps_rule": "Stand on Church Street and look down the street toward the church tower, which closes off the far end. That's the straight-on postcard view."
+   "stand_here_before_gps_rule": "Stand on Church Street and look down the street toward the church tower, which closes off the far end. That's the straight-on postcard view.",
+   "stand_here_before_gate": "Stand on Church Street and look down the street toward the church tower, which closes off the far end. That's the straight-on postcard view."
   },
   "selfie_research": {
    "selfie_spots": [
