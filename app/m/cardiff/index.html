@@ -32,6 +32,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill { background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; box-shadow: var(--shadow);
   height: 48px; display: flex; align-items: center; }
 #title { flex: 1; min-width: 0; padding: 0 18px; font-weight: 700; font-size: 16px; flex-direction: column; align-items: flex-start; justify-content: center; }
+#title > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #title small { display: block; font-weight: 500; font-size: 12px; color: var(--soft); margin-top: -2px; }
 #title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .round { width: 48px; justify-content: center; border: 0; font-size: 20px; font-weight: 700; }
@@ -188,7 +189,7 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const tilesUrl = location.origin + (MAP.tiles || "/tiles/" + MAP.key + "/{z}/{x}/{y}.pbf");
 const B = MAP.bounds, pad = 0.04;
 // 2026-11-26 (Bavaria opened with no pin in view): no pan limit until all pins are fitted; a limit set first stopped the zoom-out
-const map = new maplibregl.Map({ container: "map", style: xdatrysOsmStyle(tilesUrl, B, MAP.english), center: MAP.center, zoom: 12,
+const map = new maplibregl.Map({ container: "map", style: xdatrysOsmStyle(tilesUrl, MAP.tileBounds || B, MAP.english), center: MAP.center, zoom: 12,
   attributionControl: false });
 map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 xdatrysAddImages(map);
