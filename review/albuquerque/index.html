@@ -94,7 +94,7 @@
 </head>
 <body>
 <header>
-  <h1 id="ttl">13 photo spots in Albuquerque: where to stand and how to shoot them on your phone</h1>
+  <h1 id="ttl">13 photo spots on the Albuquerque map: where to stand and how to shoot them on your phone</h1>
   <label><input type="checkbox" id="showOut"> Show spots below the cut (grey)</label>
   <label id="showTourWrap" hidden title="A suggested route visiting every spot, split into days"><input type="checkbox" id="showTour"> Show tour</label>
   <span id="tourDays" hidden></span>
@@ -365,13 +365,13 @@ window.gateSwap = rank => { const s = spotBy(rank); if (!s.camera) return; [s.pi
 window.gateReset = rank => { if (EDITS[rank] && EDITS[rank].suggested) { REJ.push(EDITS[rank].name); try { localStorage.setItem(RKEY, JSON.stringify(REJ)); } catch (err) {} }
   const s = spotBy(rank);
   if (s.isNew) { s.pin = null; s.removed = true; select(null); }        // undoing a new spot takes it away again
-  else { s.pin = ORIG[rank].pin.slice(); s.camera = ORIG[rank].camera && ORIG[rank].camera.slice(); s.removed = false; s.photo = ORIG[rank].photo || null; }
+  else { s.pin = ORIG[rank].pin.slice(); s.camera = ORIG[rank].camera && ORIG[rank].camera.slice(); s.nophone = ORIG[rank].nophone; s.removed = false; s.photo = ORIG[rank].photo || null; }
   delete EDITS[rank]; try { localStorage.setItem(GKEY, JSON.stringify(EDITS)); } catch (err) {} gateCount(); gateQueue(); refreshPanel(s); };
 window.gateNote = (rank, v) => { const e = EDITS[rank] || {}; e.note = v.trim() || undefined; EDITS[rank] = e; saveEdit(spotBy(rank)); };
 // 2026-11-16 (Ifan): delete or add location pins and phones at the gate
 function below(ll) { return [ll[0], +(ll[1] - 40 / 111320).toFixed(7)]; }      // a new phone starts 40 m south of its pin
 window.gateNoPhone = rank => { const s = spotBy(rank); s.camera = null; saveEdit(s); refreshPanel(s); };
-window.gateAddPhone = rank => { const s = spotBy(rank); s.camera = below(s.pin); saveEdit(s); refreshPanel(s); };
+window.gateAddPhone = rank => { const s = spotBy(rank); s.camera = below(s.pin); s.nophone = false; saveEdit(s); refreshPanel(s); };   // 2026-12-02: nophone = false, or the icon stayed hidden
 window.gateRemove = rank => { const s = spotBy(rank);
   if (!confirm("Delete " + (s.isNew ? "the new spot " : "spot " + s.rank + ", ") + s.name + ", from this map?" + (s.isNew ? "" : " You can bring it back with its button next to 'Deleted' at the top."))) return;
   s.removedPin = s.pin; s.pin = null; s.removed = true; saveEdit(s);
@@ -409,7 +409,7 @@ function fallbackCopy(txt, done) { const ta = document.createElement("textarea")
 document.getElementById("gclear").onclick = () => { if (!confirm("Remove all corrections for this map?")) return;
   for (const r of Object.keys(EDITS)) { const s = spotBy(+r); if (!s) continue;
     if (s.isNew) { s.pin = null; s.removed = true; continue; }
-    s.pin = ORIG[r].pin.slice(); s.camera = ORIG[r].camera && ORIG[r].camera.slice(); s.removed = false; s.photo = ORIG[r].photo || null; }
+    s.pin = ORIG[r].pin.slice(); s.camera = ORIG[r].camera && ORIG[r].camera.slice(); s.nophone = ORIG[r].nophone; s.removed = false; s.photo = ORIG[r].photo || null; }
   select(null);
   EDITS = {}; try { localStorage.removeItem(GKEY); } catch (e) {} gateCount(); gateQueue(); if (selected) refreshPanel(selected); else overlays.forEach(o => o.redraw()); };
 let SPOTS = [];
@@ -534,10 +534,10 @@ Promise.all([fetch("spots.json", { cache: "no-store" }).then(r => r.json()), doc
   if (GATE) try { localStorage.setItem(GKEY, JSON.stringify(EDITS)); } catch (err) {}
   for (const s of spots) {
     if (GATE && s.nophone) s.camera = null;                // no GPS phone (2026-11-16): the gate offers "Add a phone and arrow"
-    ORIG[s.rank] = { pin: s.pin.slice(), camera: s.camera && s.camera.slice(), photo: s.photo || null };
+    ORIG[s.rank] = { pin: s.pin.slice(), camera: s.camera && s.camera.slice(), photo: s.photo || null, nophone: !!s.nophone };
     const e = GATE && EDITS[s.rank] && EDITS[s.rank].name === s.name && EDITS[s.rank];   // corrections made earlier on this computer, same spot
     if (e && e.photo) { if (e.photo.del) s.photo = null; else if (e.photo.key) gatePhotoShow(s, e.photo.key, e.photo.credit); }
-    if (e) { if (e.pin) s.pin = [e.pin[1], e.pin[0]]; if (e.stand_here) s.camera = [e.stand_here[1], e.stand_here[0]];
+    if (e) { if (e.pin) s.pin = [e.pin[1], e.pin[0]]; if (e.stand_here) { s.camera = [e.stand_here[1], e.stand_here[0]]; s.nophone = false; }
              if (e.swapped && !e.pin && !e.stand_here) [s.pin, s.camera] = [s.camera, s.pin];
              if (e.no_phone) s.camera = null;
              if (e.remove) { s.removedPin = s.pin; s.pin = null; s.removed = true; } }
