@@ -16,7 +16,7 @@ const html = body => new Response(
   'input{font-size:34px;letter-spacing:8px;width:220px;text-align:center;padding:12px;border-radius:10px;border:2px solid #00C2FF;background:#16161f;color:#fff;margin-top:10px}' +
   'button{margin-top:18px;background:#FF00FF;color:#fff;border:0;border-radius:10px;padding:16px 40px;font-size:18px;font-weight:700}' +
   'a{color:#00C2FF}.e{color:#ff8a8a;margin-top:14px}.ok{color:#7dffb0}</style></head><body><div>' + body + '</div></body></html>',
-  { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+  { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "same-origin" } });   // 2026-12-03: not "no-referrer": that makes the browser send Origin: null, so saving the passcode was refused
 
 const signInPage = err => html('<form method="post"><h1 style="font-size:22px">Sign in this phone</h1>' +
   '<p>Type your 4-digit passcode, or the 6-digit number shown on My account.</p>' +
