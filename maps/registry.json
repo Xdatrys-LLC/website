@@ -2121,5 +2121,76 @@
       "best photo spots in edinburgh"
     ],
     "misspellings": []
+  },
+  {
+    "slug": "prague-5-photo-spots",
+    "place": "Prague Photo Spots",
+    "summary": "Prague Photo Spots, Czech Republic: five places to stand and shoot, from Strahov garden to Petřín Hill, with a tip for each spot. Free shot map from Xdatrys.",
+    "guide": "",
+    "date": "2026-12-06",
+    "image": "/assets/maps/prague-5-photo-spots/map.png",
+    "pdf": "/maps/files/prague-5-photo-spots/Xdatrys_Shot_Map_Prague_Photo_Spots.pdf",
+    "alt": "Shot map of Prague Photo Spots in the Czech Republic: numbered standing points show where to stand to photograph it with a smartphone.",
+    "tips": [
+      {
+        "n": 1,
+        "tip": "Look over the roof to the twin spires."
+      },
+      {
+        "n": 2,
+        "tip": "Let the tram street lead to St Vitus."
+      },
+      {
+        "n": 3,
+        "tip": "Frame the castle with the willow."
+      },
+      {
+        "n": 4,
+        "tip": "Use a branch to frame St Vitus."
+      },
+      {
+        "n": 5,
+        "tip": "Line up St Nicholas down the street."
+      }
+    ],
+    "country": "Czech Republic",
+    "city": "Prague",
+    "aliases": [
+      "Prague"
+    ],
+    "search_phrases": [
+      "prague photo spots",
+      "best views in prague",
+      "best photo spots in prague"
+    ],
+    "misspellings": []
+  },
+  {
+    "slug": "dedalo-barranco",
+    "place": "Dedalo Barranco",
+    "summary": "Dedalo Barranco, Lima, Peru: where to stand to photograph the clay statue and painted rooster in the courtyard, with a tip for the 9:16 frame. Free shot map.",
+    "guide": "",
+    "date": "2026-12-06",
+    "image": "/assets/maps/dedalo-barranco/map.png",
+    "pdf": "/maps/files/dedalo-barranco/Xdatrys_Shot_Map_Dedalo_Barranco.pdf",
+    "alt": "Shot map of Dedalo Barranco in Lima, Peru: the standing point shows where to stand to photograph it with a smartphone.",
+    "tips": [
+      {
+        "n": 1,
+        "tip": "Shoot the statue and the rooster in 9:16."
+      }
+    ],
+    "country": "Peru",
+    "city": "Lima",
+    "aliases": [
+      "Dedalo"
+    ],
+    "search_phrases": [
+      "dedalo barranco photo spots",
+      "best views in lima"
+    ],
+    "misspellings": [
+      "Dédalo Barranco"
+    ]
   }
 ]
