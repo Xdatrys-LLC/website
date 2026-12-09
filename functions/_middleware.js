@@ -75,8 +75,23 @@ async function withFeatured(res, key, url, env) {
 
 // 2026-11-26 (Ifan: "I will not always be at a pc"): the owner's sign-in renews itself. When the owner opens any page and
 // the sign-in is more than 30 days old, a fresh 1-year sign-in is sent with the page, so a phone signed in once stays signed in.
+// 2026-12-09 (Ifan: why the persistent "Protected by reCAPTCHA" badge bottom right?): the Kit newsletter form (script
+// xdatrys-llc.kit.com) loads Google reCAPTCHA v3, which pins its badge to every page that carries the form (about 296).
+// Google allows hiding the badge when the page shows its notice in plain text instead, so on every HTML page that embeds the
+// Kit script we hide the badge and print the notice under the form. Done here so rebuilt pages keep it.
+const RC_NOTE = '<style>.grecaptcha-badge{visibility:hidden!important}.rc-note{font-size:12px;line-height:1.4;opacity:.7;margin:6px 0 0}.rc-note a{color:inherit;text-decoration:underline}</style>' +
+  '<p class="rc-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" rel="noopener">Terms of Service</a> apply.</p>';
+function withRecaptchaNote(res) {
+  if (!res || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const out = new Response(res.body, res);
+  out.headers.delete("content-length");
+  return new HTMLRewriter()
+    .on('script[src*="kit.com"]', { element(el) { el.after(RC_NOTE, { html: true }); } })
+    .transform(out);
+}
+
 export async function onRequest(context) {
-  const res = await handle(context);
+  const res = withRecaptchaNote(await handle(context));
   try {
     const c = await readCookie(context.request, context.env);
     if (c && c.role === "owner" && c.x && c.x - now() < 335 * DAY && context.request.method === "GET") {
