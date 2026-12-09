@@ -232,19 +232,17 @@ async function customList() {
   const maps = d && d.ok ? (d.maps || []).filter(m => m.status === "done") : [];
   if (!maps.length || document.getElementById("customBox")) return;
   const box = document.createElement("div"); box.id = "customBox"; box.className = "join"; box.style.marginBottom = "14px";
-  box.innerHTML = `<h2>Your custom maps</h2>` + maps.slice(0, 20).map(m => `<p style="margin:10px 0;display:flex;gap:8px;align-items:stretch"><a class="btn alt" style="flex:1" href="/app/c/${m.id}/">${esc(m.label)}</a><button type="button" class="btn alt" style="flex:none;width:auto;padding:0 14px" aria-label="Delete ${esc(m.label)}" data-del="${m.id}" data-label="${esc(m.label)}">Delete</button></p>`).join("");
-  // 2026-12-09 (Ifan): a way to delete a custom map from the phone
+  box.innerHTML = `<h2>Your custom maps</h2>` + maps.slice(0, 20).map(m => `<p style="margin:10px 0;display:flex;gap:8px;align-items:stretch"><a class="btn alt" style="flex:1" href="/app/c/${m.id}/">${esc(m.label)}</a><button type="button" class="btn alt" style="flex:none;width:auto;padding:0 14px" hidden aria-label="Remove ${esc(m.label)} from this phone" data-rm="${m.id}" data-label="${esc(m.label)}">Remove from phone</button></p>`).join("");
+  // 2026-12-09 (Ifan): free the phone's storage. This removes only the downloaded copy on THIS phone; the map stays in the account
+  // (and on the server) and can be downloaded again from its page. The button shows only for maps that are downloaded here.
+  const sync = async () => { for (const b of box.querySelectorAll("button[data-rm]")) { let has = false; try { has = await caches.has(store("custom-" + b.dataset.rm)); } catch (e) {} b.hidden = !has; } };
   box.addEventListener("click", async e => {
-    const b = e.target.closest("button[data-del]"); if (!b) return;
-    if (!confirm("Delete the map “" + b.dataset.label + "”? Credits already used are not given back.")) return;
-    b.disabled = true;
-    let ok = false;
-    try { ok = (await (await fetch("/api/custom/remove", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: b.dataset.del }) })).json()).ok; } catch (err) {}
-    if (!ok) { b.disabled = false; alert("The map could not be deleted. Check your signal and try again."); return; }
-    try { for (const n of await caches.keys()) if (n.indexOf("xd-app-map-custom-" + b.dataset.del) === 0) await caches.delete(n); } catch (err) {}
-    b.parentNode.remove();
-    if (!box.querySelector("button[data-del]")) box.remove();
+    const b = e.target.closest("button[data-rm]"); if (!b) return;
+    if (!confirm("Remove “" + b.dataset.label + "” from this phone? This frees its storage. The map stays in your account and you can download it again.")) return;
+    try { await caches.delete(store("custom-" + b.dataset.rm)); } catch (err) {}
+    await sync(); showStorage();
   });
+  sync();
   $("list").parentNode.insertBefore(box, $("list"));
 }
 
