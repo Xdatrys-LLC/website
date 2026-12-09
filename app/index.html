@@ -50,6 +50,7 @@ main { padding: 6px 16px calc(28px + env(safe-area-inset-bottom)); max-width: 76
 .join .small { font-size: 14px; color: var(--soft); } .join a:not(.btn) { color: var(--cyan-d); font-weight: 600; }
 .empty { background: #fff; border-radius: 20px; padding: 22px; text-align: center; color: var(--soft); font-size: 16px; line-height: 1.5; }
 .install { background: linear-gradient(135deg, #f9e6ff, #e2f8ff); border-radius: 20px; padding: 16px; margin: 6px 0 16px; }
+.instbar { height: 100%; width: 40%; border-radius: 6px; background: linear-gradient(90deg, #FF00FF, #00C2FF); animation: instslide 1.2s ease-in-out infinite alternate; } @keyframes instslide { from { margin-left: 0 } to { margin-left: 60% } } .instbar.done { width: 100%; animation: none; margin: 0 }
 .install b { font-size: 17px; } .install p { margin: 6px 0 10px; font-size: 15px; line-height: 1.45; color: #33333d; }
 .ios { display: grid; gap: 8px; margin: 8px 0 4px; }
 .ios div { background: #fff; border-radius: 14px; padding: 10px 12px; font-size: 15px; display: flex; gap: 10px; align-items: center; }
@@ -90,7 +91,8 @@ main { padding: 6px 16px calc(28px + env(safe-area-inset-bottom)); max-width: 76
       <div><span>2</span>Scroll down and tap <b>Add to Home Screen</b></div>
       <div><span>3</span>Tap <b>Add</b>. Then open Xdatrys Maps from your home screen</div>
     </div>
-    <button class="btn go" id="instBtn" style="width:100%">Install Xdatrys Maps</button></div>
+    <button class="btn go" id="instBtn" style="width:100%">Install Xdatrys Maps</button>
+    <div id="instProg" style="display:none;margin-top:10px"><div style="height:10px;border-radius:6px;background:rgba(0,0,0,.12);overflow:hidden"><div class="instbar"></div></div><p id="instProgTxt" style="margin:8px 0 0"></p></div></div>
   <input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search a city or country" style="display:none" aria-label="Search maps">
   <div class="grid" id="list"></div>
   <p class="store" id="store"></p>
@@ -112,7 +114,18 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/app/sw.js",
 // ---- install ----
 let deferred = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showInstall(); });
-window.addEventListener("appinstalled", () => { $("install").style.display = "none"; });
+// 2026-12-09 (Ifan): show that the install is under way. Chrome gives no percentage, so the bar slides until the phone reports "installed".
+let instTimer = null;
+function installing() {
+  $("instBtn").style.display = "none"; $("instProg").style.display = "block"; $("instProgTxt").textContent = "Installing Xdatrys Maps… this can take up to a minute. Keep this page open.";
+  clearTimeout(instTimer);
+  instTimer = setTimeout(() => { $("instProgTxt").textContent = "Still installing? Look for Xdatrys Maps on your home screen or in your app list."; }, 60000);
+}
+window.addEventListener("appinstalled", () => {
+  clearTimeout(instTimer);
+  if ($("instProg").style.display !== "none") { $("instProg").firstElementChild.firstElementChild.className = "instbar done"; $("instProgTxt").textContent = "Installed ✓ Open Xdatrys Maps from your home screen."; setTimeout(() => { $("install").style.display = "none"; }, 6000); }
+  else $("install").style.display = "none";
+});
 function showInstall() {
   if (standalone) return;
   $("install").style.display = "block";
@@ -133,7 +146,11 @@ function installSteps() {
 }
 $("instClose").onclick = () => $("instSheet").classList.remove("open");
 $("instBtn").onclick = () => {
-  if (deferred) { deferred.prompt(); deferred.userChoice.then(() => { deferred = null; }); return; }
+  if (deferred) {
+    const d = deferred; d.prompt();
+    d.userChoice.then(r => { deferred = null; if (r && r.outcome === "accepted") installing(); });
+    return;
+  }
   installSteps();
 };
 showInstall();
