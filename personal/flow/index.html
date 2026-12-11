@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Page flow · Xdatrys</title>
+<!-- 2026-12-11 (Ifan): owner-only first draft of the flow diagram of all pages; Ifan will request edits. Locked with /personal/ in functions/_middleware.js. Source of the links: WEBSITE_SPEC.md section 3 and the site files. -->
+<style>
+:root{--bg:#09090f;--card:#16161f;--ink:#eee;--soft:rgba(255,255,255,.62);--m:#FF00FF;--c:#00C2FF;--p:#6200EA}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}p.s{color:var(--soft);font-size:14px;margin:0 0 10px;max-width:760px}.top a{color:var(--c);font-size:14px}
+.w{overflow:auto;border:1px solid #2a2a38;border-radius:12px;background:#0d0d15}
+svg{display:block;min-width:1100px}svg a text{fill:#fff}svg a:hover rect{stroke:var(--m);stroke-width:2}
+.k span{display:inline-block;margin:4px 14px 0 0;font-size:13px;color:var(--soft)}.k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<div class="top"><a href="/personal/">&lsaquo; Personal</a> &nbsp; <a href="/personal/pages/">All pages table</a></div>
+<h1>Page flow of xdatrys.com</h1>
+<p class="s">First draft. Boxes are pages (tap one to open it); arrows show where a visitor goes next. Library, shot maps and newsletter issues are single boxes standing for many pages (210, 77 and 40+). Tell Claude what to change.</p>
+<div class="k"><span><i style="background:#1b3a5c"></i>open to everyone</span><span><i style="background:#4a1a5c"></i>members</span><span><i style="background:#5c3a10"></i>sign-in / payment</span><span><i style="background:#1d5c34"></i>owner only</span><span><i style="background:#333"></i>hidden test</span></div>
+<div class="w"><svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,system-ui,sans-serif" font-size="13">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00C2FF"/></marker></defs>
+<g stroke="#00C2FF" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+<path d="M600 78V120"/>
+<path d="M520 66H190V120"/><path d="M520 66H350V120"/><path d="M680 66H850V120"/><path d="M680 66H1010V120"/>
+<path d="M190 164V230"/><path d="M190 164L350 230"/><path d="M350 164V230"/>
+<path d="M850 164V230"/><path d="M1010 164V230"/>
+<path d="M850 274V340"/><path d="M1010 274V340"/><path d="M850 384V450"/>
+<path d="M190 274V340"/><path d="M350 274V340"/><path d="M350 384L520 450"/><path d="M190 384V450"/>
+<path d="M1010 384V450"/>
+<path d="M600 164V230"/><path d="M600 274V340"/>
+<path d="M520 384L350 450" stroke-dasharray="4 3"/>
+<path d="M850 494V560"/><path d="M1010 494V560"/>
+<path d="M190 494V560"/><path d="M350 494V560"/>
+</g>
+<g>
+<a href="/"><rect x="520" y="34" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="600" y="60" text-anchor="middle">Home /</text></a>
+
+<a href="/maps/"><rect x="110" y="120" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="190" y="140" text-anchor="middle">Shot maps /maps/</text><text x="190" y="156" text-anchor="middle" font-size="11" fill="#aaa">77 free pages, social link</text></a>
+<a href="/library/"><rect x="270" y="120" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="350" y="140" text-anchor="middle">Library /library/</text><text x="350" y="156" text-anchor="middle" font-size="11" fill="#aaa">210 map pages, 3 spots free</text></a>
+<a href="/newsletter/"><rect x="520" y="120" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="600" y="140" text-anchor="middle">Pocket Lens /newsletter/</text><text x="600" y="156" text-anchor="middle" font-size="11" fill="#aaa">preview; full for members</text></a>
+<a href="/pricing/"><rect x="770" y="120" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="850" y="147" text-anchor="middle">Pricing /pricing/</text></a>
+<a href="/about/"><rect x="930" y="120" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="1010" y="147" text-anchor="middle">About, FAQ, legal</text></a>
+
+<a href="/newsletter/issues/"><rect x="520" y="230" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="600" y="250" text-anchor="middle">Issues /newsletter/issues/</text><text x="600" y="266" text-anchor="middle" font-size="11" fill="#aaa">40+ issue pages</text></a>
+<a href="/subscribe/"><rect x="520" y="340" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="600" y="360" text-anchor="middle">Subscribe /subscribe/</text><text x="600" y="376" text-anchor="middle" font-size="11" fill="#aaa">thanks, confirmed</text></a>
+<a href="/library/paris/"><rect x="270" y="230" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="350" y="250" text-anchor="middle">A library map</text><text x="350" y="266" text-anchor="middle" font-size="11" fill="#aaa">e.g. /library/paris/</text></a>
+<a href="/maps/prague-castle/"><rect x="110" y="230" width="160" height="44" rx="8" fill="#1b3a5c"/><text x="190" y="250" text-anchor="middle">A shot map</text><text x="190" y="266" text-anchor="middle" font-size="11" fill="#aaa">e.g. /maps/prague-castle/</text></a>
+
+<a href="/join/"><rect x="770" y="230" width="160" height="44" rx="8" fill="#5c3a10"/><text x="850" y="257" text-anchor="middle">Join /join/</text></a>
+<a href="/account/"><rect x="930" y="230" width="160" height="44" rx="8" fill="#5c3a10"/><text x="1010" y="250" text-anchor="middle">Sign in /account/</text><text x="1010" y="266" text-anchor="middle" font-size="11" fill="#aaa">emailed link</text></a>
+<a href="/welcome/"><rect x="770" y="340" width="160" height="44" rx="8" fill="#5c3a10"/><text x="850" y="360" text-anchor="middle">Welcome /welcome/</text><text x="850" y="376" text-anchor="middle" font-size="11" fill="#aaa">after Stripe payment</text></a>
+<a href="/account/"><rect x="930" y="340" width="160" height="44" rx="8" fill="#5c3a10"/><text x="1010" y="360" text-anchor="middle">My account</text><text x="1010" y="376" text-anchor="middle" font-size="11" fill="#aaa">plan, 6-digit number</text></a>
+
+<a href="/app/"><rect x="770" y="450" width="160" height="44" rx="8" fill="#4a1a5c"/><text x="850" y="470" text-anchor="middle">App /app/</text><text x="850" y="486" text-anchor="middle" font-size="11" fill="#aaa">members, installable</text></a>
+<a href="/p"><rect x="930" y="450" width="160" height="44" rx="8" fill="#5c3a10"/><text x="1010" y="470" text-anchor="middle">Phone sign-in /p</text><text x="1010" y="486" text-anchor="middle" font-size="11" fill="#aaa">4-digit PIN or 6-digit number</text></a>
+<a href="/app/create/"><rect x="770" y="560" width="160" height="44" rx="8" fill="#4a1a5c"/><text x="850" y="580" text-anchor="middle">Create custom map</text><text x="850" y="596" text-anchor="middle" font-size="11" fill="#aaa">Pro /app/create/</text></a>
+<a href="/personal/"><rect x="930" y="560" width="160" height="44" rx="8" fill="#1d5c34"/><text x="1010" y="580" text-anchor="middle">Personal /personal/</text><text x="1010" y="596" text-anchor="middle" font-size="11" fill="#aaa">owner home</text></a>
+
+<a href="/personal/photos/"><rect x="110" y="450" width="160" height="44" rx="8" fill="#1d5c34"/><text x="190" y="470" text-anchor="middle">Photo fixes</text><text x="190" y="486" text-anchor="middle" font-size="11" fill="#aaa">/personal/photos/</text></a>
+<a href="/review/"><rect x="270" y="450" width="160" height="44" rx="8" fill="#1d5c34"/><text x="350" y="470" text-anchor="middle">Correction maps</text><text x="350" y="486" text-anchor="middle" font-size="11" fill="#aaa">/review/ (217 pages)</text></a>
+<a href="/personal/pages/"><rect x="110" y="560" width="160" height="44" rx="8" fill="#1d5c34"/><text x="190" y="580" text-anchor="middle">All pages table</text><text x="190" y="596" text-anchor="middle" font-size="11" fill="#aaa">/personal/pages/</text></a>
+<a href="/personal/flow/"><rect x="270" y="560" width="160" height="44" rx="8" fill="#1d5c34"/><text x="350" y="580" text-anchor="middle">This diagram</text><text x="350" y="596" text-anchor="middle" font-size="11" fill="#aaa">/personal/flow/</text></a>
+
+<a href="/landing1/"><rect x="520" y="560" width="160" height="44" rx="8" fill="#333"/><text x="600" y="580" text-anchor="middle">Hidden tests</text><text x="600" y="596" text-anchor="middle" font-size="11" fill="#aaa">/landing1/ to /landing6/, /about-draft/</text></a>
+</g>
+<text x="20" y="720" fill="#888" font-size="12">Arrows are the main routes a visitor takes, not every link. Pocket Lens "Featured" boxes link issues to library maps; custom maps live at /app/c/&lt;id&gt;/ (Pro).</text>
+</svg></div>
+</body></html>
