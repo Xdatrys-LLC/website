@@ -6,6 +6,7 @@ export const GUIDES = {
   caribbean: {
     name: "Pocket Scout: Caribbean, Puerto Rico & Virgin Islands",
     description: "Smartphone photo location guide with 20 locations. One HTML file for your phone or computer.",
+    appName: "Pocket Scout Caribbean", shortName: "Caribbean",   // under the home screen icon
     cents: 1500,
     key: "guides/pocket-scout-caribbean.html",
     file: "Pocket-Scout-Caribbean.html",

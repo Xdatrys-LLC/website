@@ -112,11 +112,13 @@ main{max-width:980px}
       <h2 style="margin:0" id="getTitle"></h2>
       <p class="soft" style="margin:6px 0 0" id="getText"></p>
       <a class="btn go" id="dl" download>Download to this device</a>
+      <a class="btn alt" id="hs">Add to Home Screen</a>
       <a class="btn alt" id="rd" target="_blank" rel="noopener">Read it now in your browser</a>
     </div>
 
     <details class="box" style="padding:14px 20px">
       <summary style="cursor:pointer;font-weight:700">How do I open the file?</summary>
+      <p><b>Home screen icon:</b> tap &quot;Add to Home Screen&quot;. The guide then opens full screen from its own icon, also without signal.</p>
       <p><b>Computer:</b> open your Downloads folder and double-click the file. It opens in your web browser.</p>
       <p><b>Android phone:</b> tap the file in your Downloads and open it with Chrome.</p>
       <p><b>iPhone:</b> the file is saved in the Files app. The Files preview does not run the zoomable map, so use &quot;Read it now in your browser&quot; for the full guide.</p>
@@ -137,6 +139,7 @@ main{max-width:980px}
   function show(title, text, sid) {
     var u = "/api/guides/download?g=" + G + (sid ? "&s=" + sid : "");
     $("dl").href = u; $("rd").href = u + "&read=1";
+    $("hs").href = "/guides/caribbean/app/" + (sid ? "?s=" + sid : "");
     $("getTitle").textContent = title; $("getText").textContent = text;
     $("getBox").hidden = false; $("buyBox").hidden = true;
   }
@@ -147,6 +150,11 @@ main{max-width:980px}
   fetch("/api/me", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
     if (me && (me.role === "member" || me.role === "owner")) show("Included in your membership", "Download it to this device, or read it now.", "");
   }).catch(function () {});
+  // after Download is tapped, Add to Home Screen becomes the highlighted next step
+  $("dl").addEventListener("click", function () {
+    $("dl").className = "btn alt"; $("hs").className = "btn go";
+    $("getText").textContent = "Your download has started. You can also add the guide to your home screen, with its own icon.";
+  });
   $("buy").onclick = function () {
     var b = this; b.disabled = true; $("msg").textContent = "Opening the payment page...";
     fetch("/api/guides/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ guide: G }) })
