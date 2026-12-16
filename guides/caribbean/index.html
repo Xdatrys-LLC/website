@@ -112,8 +112,8 @@ main{max-width:980px}
       <h2 style="margin:0" id="getTitle"></h2>
       <p class="soft" style="margin:6px 0 0" id="getText"></p>
       <a class="btn go" id="dl" download>Download to this device</a>
-      <a class="btn alt" id="hs">Add to Home Screen</a>
-      <a class="btn alt" id="rd" target="_blank" rel="noopener">Read it now in your browser</a>
+      <a class="btn go" id="hs">Add to Home Screen</a>
+      <a class="btn go" id="rd" target="_blank" rel="noopener">Read it now in your browser</a>
     </div>
 
     <details class="box" style="padding:14px 20px">
@@ -150,9 +150,9 @@ main{max-width:980px}
   fetch("/api/me", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
     if (me && (me.role === "member" || me.role === "owner")) show("Included in your membership", "Download it to this device, or read it now.", "");
   }).catch(function () {});
-  // after Download is tapped, Add to Home Screen becomes the highlighted next step
+  // after Download is tapped, point to Add to Home Screen (all three buttons stay the same magenta, Ifan 2026-12-16)
   $("dl").addEventListener("click", function () {
-    $("dl").className = "btn alt"; $("hs").className = "btn go";
+    
     $("getText").textContent = "Your download has started. You can also add the guide to your home screen, with its own icon.";
   });
   $("buy").onclick = function () {
