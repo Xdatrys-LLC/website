@@ -2235,5 +2235,44 @@
       "Bruhl Terrace Dresden",
       "Bruhls Terrace"
     ]
+  },
+  {
+    "slug": "barbados-photo-spots",
+    "place": "Barbados Photo Spots",
+    "summary": "Barbados Photo Spots: five places to stand and shoot, from Bridgetown to Cherry Tree Hill on the island, with a tip for each spot. Free shot map from Xdatrys.",
+    "guide": "",
+    "date": "2026-12-20",
+    "image": "/assets/maps/barbados-photo-spots/map.png",
+    "pdf": "/maps/files/barbados-photo-spots/Xdatrys_Shot_Map_Barbados_Photo_Spots.pdf",
+    "alt": "Shot map of Barbados Photo Spots: numbered standing points for Heroes Square, Kensington Oval, a church, a pier and Cherry Tree Hill.",
+    "tips": [
+      {
+        "n": 1,
+        "tip": "National Heroes Square, Bridgetown."
+      },
+      {
+        "n": 2,
+        "tip": "Kensington Oval and the cricket statue."
+      },
+      {
+        "n": 3,
+        "tip": "St. James Parish Church, the oldest on the island."
+      },
+      {
+        "n": 4,
+        "tip": "Speightstown Pier: walk to the end for the horizon shot."
+      },
+      {
+        "n": 5,
+        "tip": "Cherry Tree Hill: climb higher for the whole island."
+      }
+    ],
+    "country": "Barbados",
+    "city": "Barbados",
+    "aliases": [],
+    "search_phrases": [
+      "barbados photo spots"
+    ],
+    "misspellings": []
   }
 ]
