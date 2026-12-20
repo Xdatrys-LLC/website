@@ -96,6 +96,14 @@
   "photo": "photos/1.jpg"
  },
  {
+  "key": "barbados",
+  "place": "Barbados",
+  "country": "Barbados",
+  "spots": 4,
+  "mb": 12.5,
+  "photo": "photos/1.jpg"
+ },
+ {
   "key": "barcelona",
   "place": "Barcelona",
   "country": "Spain",

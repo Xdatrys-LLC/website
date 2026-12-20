@@ -1,0 +1,1 @@
+window.MAPCFG = {"key": "barbados", "title": "Barbados: 4 photo spots (pilot review)", "place": "Barbados", "bounds": [-59.66, 13.04, -59.4, 13.34], "center": [-59.53, 13.19], "vatican": false, "english": false, "offline": false, "tour": false, "tiles": "/r2tiles/barbados/{z}/{x}/{y}.pbf"};
