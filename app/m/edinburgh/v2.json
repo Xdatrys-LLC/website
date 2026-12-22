@@ -390,7 +390,7 @@
   "rank": 6,
   "card": {
    "hook": "Everyone climbs Calton Hill for the view. Here's a plan with a twist: stand back and photograph the hill itself, crowded with monuments, with the Scott Monument and the Old Town in front.",
-   "stand_here": "Face north-east and Calton Hill is there in the distance.",
+   "stand_here": "Stand in Princes Street Gardens (the Mound, the slope dividing the east and west gardens).",
    "zoom": "Start at zoom 0.5x to fit the Scott Monument, the Old Town and the hill in one wide shot. Then try zoom 2x-5x (depending on your phone) to bring the hill closer so its monuments are easier to see.",
    "make_it_pop": "Turn on gridlines, put the hill on one of the upper thirds and keep the phone level so the skyline doesn't tilt.",
    "best_time": "One photo-spot guide suggests sunrise for this view. Check the sunrise time for your date and arrive a little early to find your spot.",
@@ -399,7 +399,8 @@
    "rules_and_safety": "In winter the slopes can be muddy and slippery, roughly a 40-degree incline, so take care on the grassy banks. Check the official site for opening times, closures and events before you go.",
    "challenge": "Zoom in on the hill and count how many monuments you can spot on its skyline, then see if your friends get the same number.",
    "good_to_know": "Calton Hill is part of Edinburgh's UNESCO World Heritage Site, and its monuments include the National Monument, the Nelson Monument and the old Royal High School. In 1787 the artist Robert Barker was inspired by walking here and created the world's first panorama. It was a 360-degree view of Edinburgh painted from the City Observatory tower.",
-   "stand_here_before_gps_rule": "Head for the Mound in Princes Street Gardens, the slope between the east and west gardens, and stand about 1.2 km south-west of the subject (that's the phone icon on the map). Face north-east and Calton Hill is there in the distance."
+   "stand_here_before_gps_rule": "Head for the Mound in Princes Street Gardens, the slope between the east and west gardens, and stand about 1.2 km south-west of the subject (that's the phone icon on the map). Face north-east and Calton Hill is there in the distance.",
+   "stand_here_before_gate": "Face north-east and Calton Hill is there in the distance."
   },
   "selfie_research": {
    "selfie_spots": [

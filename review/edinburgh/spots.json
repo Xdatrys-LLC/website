@@ -285,15 +285,15 @@
   "nophone": true,
   "searches": 9860,
   "pin": [
-   -3.1822564,
-   55.9555565
+   -3.1822786,
+   55.9555511
   ],
   "camera": [
-   -3.1822564,
-   55.9555565
+   -3.1822786,
+   55.9555511
   ],
   "camera_source": "Researched viewpoint 'Princes Street Gardens' (2 web pages); placed at OpenStreetMap 'Princes Street Gardens' (node/13444424887): point.",
-  "pin_note": "Position from OpenStreetMap node/1149620440: the OpenStreetMap point 'Calton Hill'.",
+  "pin_note": "Position set at the correction gate (2026-12-08T19:53).",
   "notes": "",
   "text": {
    "description": "Calton Hill sits at the east end of Princes Street, a rocky hill in the middle of Edinburgh and part of the city's UNESCO World Heritage Site. Its skyline is crowded with monuments, including the National Monument, the Nelson Monument and the old Royal High School, so even from a distance it is easy to pick out. Views of the hill, and from it, have long been used in photographs and paintings of the city. In 1787 the artist Robert Barker was inspired by walking here and created the world's first panorama, a 360-degree view of Edinburgh painted from the City Observatory tower.\n\nMost advice covers the view from the top, but this spot shows the hill itself. Stand on the Mound, the slope that divides the east and west gardens of Princes Street Gardens, and look to the north-east. Calton Hill sits in the distance with the Scott Monument and the Old Town in the same wide frame. That layering of foreground, spires and hill is what makes the photo work. One photo-spot guide suggests this view could work well at sunrise.\n\nIf you want a different angle, Castle Esplanade shows the hill far off behind the city. Regent Road shows the steep southern flank rising straight above the road, with its cliff face. That last one is thinly covered, so judge it on the spot.",
@@ -320,9 +320,7 @@
     "url": "https://en.wikipedia.org/wiki/Calton_Hill"
    }
   ],
-  "pin_flags": [
-   "phone far from subject (1225 m)"
-  ],
+  "pin_flags": [],
   "at_spot": false,
   "photo": {
    "file": "photos/6.jpg",
