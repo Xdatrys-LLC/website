@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add Pocket Scout French Polynesia to your home screen · Xdatrys</title>
+<meta name="theme-color" content="#09090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Polynesia">
+<link rel="apple-touch-icon" href="/guides/french-polynesia/app/apple-touch-icon.png">
+<link rel="icon" href="/guides/french-polynesia/app/icon-192.png">
+<link rel="manifest" id="man">
+<script>document.getElementById("man").href = "/api/guides/manifest?g=french-polynesia&s=" + encodeURIComponent(new URLSearchParams(location.search).get("s") || "");</script>
+<style>
+body{margin:0;background:#09090f;color:#ececf3;font-family:Montserrat,Inter,system-ui,-apple-system,sans-serif;line-height:1.55;text-align:center}
+main{max-width:420px;margin:0 auto;padding:44px 20px 60px}
+img{width:150px;height:150px}
+h1{font-size:24px;line-height:1.25;margin:20px 0 8px}
+p,li{font-size:16px}.soft{color:#a9a9b8}
+.btn{display:block;box-sizing:border-box;width:100%;border:0;border-radius:10px;padding:15px 20px;font-size:17px;font-weight:700;font-family:inherit;text-decoration:none;cursor:pointer;margin-top:12px}
+.go{background:#E100FF;color:#fff}.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.box{background:#15151f;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:6px 18px;margin-top:18px;text-align:left}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+  <img src="/guides/french-polynesia/app/icon-512.png" alt="Pocket Scout French Polynesia icon">
+  <h1>Pocket Scout French Polynesia</h1>
+  <p id="msg" role="status">Saving the guide on this device (about 10 MB)...</p>
+  <button class="btn go" id="add" type="button" hidden>Add to Home Screen</button>
+  <div class="box" id="ios" hidden>
+    <ol>
+      <li>Tap the <b>Share</b> button in Safari (the square with the arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </div>
+  <div class="box" id="menu" hidden>
+    <ol>
+      <li>Tap the <b>&#8942;</b> menu at the top right of Chrome.</li>
+      <li>Tap <b>Add to Home screen</b>.</li>
+      <li>Tap <b>Install</b>.</li>
+    </ol>
+  </div>
+  <a class="btn alt" id="open" href="/guides/french-polynesia/app/guide" hidden>Open the guide</a>
+  <a class="btn alt" id="signin" href="/account/?next=/guides/french-polynesia/app/" hidden>I am a member: sign in</a>
+  <a class="btn alt" id="back" href="/guides/french-polynesia/">Back to the guide page</a>
+</main>
+<script>
+(function () {
+  var BASE = "/guides/french-polynesia/app/";
+  var $ = function (id) { return document.getElementById(id); };
+  var s = new URLSearchParams(location.search).get("s") || "";
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(s)) s = "";
+  var alone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var prompt_ = null, ready = false, done = false;
+  function offer() {
+    if (!ready || alone || done) return;
+    $("add").hidden = !prompt_;
+    $("ios").hidden = !(ios && !prompt_);
+    $("menu").hidden = !(!ios && !prompt_);
+  }
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); prompt_ = e; offer(); });
+  addEventListener("appinstalled", function () {
+    done = true;
+    $("add").hidden = $("menu").hidden = true;
+    $("msg").textContent = "Done. Look for the Polynesia icon on your home screen. It can take a minute to appear.";
+  });
+  $("add").onclick = function () {
+    var p = prompt_; prompt_ = null; if (!p) return;
+    p.prompt();
+    p.userChoice.then(function (c) {
+      if (c.outcome === "accepted") { $("add").hidden = true; $("msg").textContent = "Adding the Polynesia icon to your home screen..."; }
+      else offer();
+    });
+  };
+  if (!("serviceWorker" in navigator) || !window.caches) { $("msg").textContent = "This browser cannot add the guide to the home screen. Please use Chrome on Android or Safari on an iPhone."; return; }
+  navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).then(function () { return navigator.serviceWorker.ready; }).then(function () {
+    return caches.open("xd-guide-french-polynesia").then(function (c) {
+      return c.match(BASE + "guide").then(function (hit) {
+        if (hit) return true;
+        return fetch("/api/guides/download?g=french-polynesia&read=1" + (s ? "&s=" + s : ""), { cache: "no-store" }).then(function (r) {
+          if (r.redirected) { var e = new Error("locked"); e.locked = true; throw e; }
+          if (!r.ok) throw new Error("status " + r.status);
+          return r.blob().then(function (b) {
+            return c.put(BASE + "guide", new Response(b, { headers: { "content-type": "text/html; charset=utf-8" } }));
+          }).then(function () { return true; });
+        });
+      });
+    });
+  }).then(function () {
+    if (alone) { location.replace(BASE + "guide"); return; }
+    ready = true;
+    $("msg").textContent = "The guide is saved and works without signal. Now add its icon to your home screen.";
+    $("open").hidden = false;
+    // give Chrome a moment to offer its own one-tap install before showing the menu instructions
+    setTimeout(offer, ios ? 0 : 2500);
+  }).catch(function (e) {
+    if (e && e.locked) { $("msg").textContent = "Please buy the guide first, or sign in as a member."; $("signin").hidden = false; }
+    else $("msg").textContent = "The guide could not be saved just now. Check your connection and reload this page.";
+  });
+})();
+</script>
+</body></html>

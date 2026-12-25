@@ -13,6 +13,16 @@ export const GUIDES = {
     page: "/guides/caribbean/",
     cover: "https://xdatrys.com/assets/guides/pocket-scout/PocketScoutCaribbeab1Cover.png",
   },
+  "french-polynesia": {
+    name: "Pocket Scout: French Polynesia",
+    description: "Smartphone photo location guide with 18 locations. One HTML file for your phone or computer.",
+    appName: "Pocket Scout French Polynesia", shortName: "Polynesia",
+    cents: 1500,
+    key: "guides/pocket-scout-french-polynesia.html",
+    file: "Pocket-Scout-French-Polynesia.html",
+    page: "/guides/french-polynesia/",
+    cover: "https://xdatrys.com/assets/guides/pocket-scout/PocketScoutFrenchPolynesiaCover.png",
+  },
 };
 export const guideOf = (id) => (typeof id === "string" && Object.prototype.hasOwnProperty.call(GUIDES, id) ? GUIDES[id] : null);
 
