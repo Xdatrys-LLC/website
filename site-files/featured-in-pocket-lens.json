@@ -1,4 +1,40 @@
 {
+"sanfrancisco": [
+{
+"date": "2027-01-01",
+"label": "Friday 1 January 2027",
+"title": "Things to Do in San Francisco: Napier Lane Photo Spot"
+}
+],
+"italy": [
+{
+"date": "2026-12-31",
+"label": "Thursday 31 December 2026",
+"title": "Things to Do in Lake Como: Viale Varese, San Bartolomeo Photo Spot"
+},
+{
+"date": "2026-12-29",
+"label": "Tuesday 29 December 2026",
+"title": "Things to Do in Naples: Pompeii and Real Bosco di Capodimonte Photo Spots"
+},
+{
+"date": "2026-12-15",
+"label": "Tuesday 15 December 2026",
+"title": "Leaning Tower of Pisa Attractions: Photo Spots and a Phone Tip"
+}
+],
+"amalfi": [
+{
+"date": "2026-12-30",
+"label": "Wednesday 30 December 2026",
+"title": "Amalfi Coast and Amalfi Attractions: Pogerola Photo Spot"
+},
+{
+"date": "2026-11-20",
+"label": "Friday 20 November 2026",
+"title": "Amalfi Coast and Amalfi Attractions: Torre dello Ziro Photo Spot"
+}
+],
 "cusco": [
 {
 "date": "2026-12-22",
@@ -45,23 +81,6 @@
 "date": "2026-11-25",
 "label": "Wednesday 25 November 2026",
 "title": "Things to Do in Paris: Louvre and Passage du Cheval Blanc Photo Spots"
-}
-],
-"italy": [
-{
-"date": "2026-12-15",
-"label": "Tuesday 15 December 2026",
-"title": "Leaning Tower of Pisa Attractions: Photo Spots and a Phone Tip"
-},
-{
-"date": "2026-11-23",
-"label": "Monday 23 November 2026",
-"title": "Things to Do in Lake Como: Castello Baradello, San Rocco Photo Spot"
-},
-{
-"date": "2026-11-12",
-"label": "Thursday 12 November 2026",
-"title": "Things to Do in Rome: Colosseum and Villa Aldobrandini Photo Spots"
 }
 ],
 "rome": [
@@ -140,13 +159,6 @@
 "date": "2026-11-24",
 "label": "Tuesday 24 November 2026",
 "title": "Things to Do in Barcelona: Sagrada Familia and Jardins de Laribal Photo Spots"
-}
-],
-"amalfi": [
-{
-"date": "2026-11-20",
-"label": "Friday 20 November 2026",
-"title": "Amalfi Coast and Amalfi Attractions: Torre dello Ziro Photo Spot"
 }
 ],
 "naples": [
